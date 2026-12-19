@@ -82,6 +82,8 @@ pub fn build_router(state: AppState) -> Router {
     // salga sin la cabecera `Allow` que axum añade a sus 405.
     Router::new()
         .fallback_service(inner)
+        // ETag + 304 en las lecturas JSON (T96): lo más interno, para que CORS también vista el 304.
+        .layer(middleware::from_fn(crate::http::etag::etag_json))
         // El guard va ANTES (más interno) que CORS: así su 403 también lleva cabeceras CORS.
         .layer(middleware::from_fn_with_state(
             state.clone(),

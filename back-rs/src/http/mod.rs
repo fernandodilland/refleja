@@ -1,5 +1,6 @@
 //! Middleware y extractores HTTP.
 pub mod cors;
+pub mod etag;
 pub mod extract;
 pub mod origin_guard;
 

@@ -538,3 +538,45 @@ async fn apply_batch(
     tx.commit().await?;
     Ok(accepted)
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Cuántos eventos acepta, o `None` si rechaza el lote entero.
+    fn acepta(v: Value) -> Option<usize> {
+        parse_batch(&v).ok().map(|e| e.len())
+    }
+
+    #[test]
+    fn topes_del_lote() {
+        let lote = |n: usize| json!({"events": vec![json!({"type": "page_view"}); n]});
+        assert_eq!(acepta(lote(0)), Some(0));
+        assert_eq!(acepta(lote(50)), Some(50));
+        assert_eq!(acepta(lote(51)), None);
+        // El evento suelto de las páginas viejas.
+        assert_eq!(acepta(json!({"type": "page_view"})), Some(1));
+        assert_eq!(acepta(json!({})), None);
+        assert_eq!(acepta(json!({"events": {}})), None);
+        assert_eq!(acepta(json!([])), None);
+    }
+
+    #[test]
+    fn un_evento_malo_tira_todo_el_lote() {
+        let con = |malo: Value| json!({"events": [{"type": "page_view"}, malo]});
+        assert_eq!(acepta(con(json!({"type": "answer", "step": 20}))), Some(2));
+        for malo in [
+            json!({"type": "otro"}),
+            json!({"step": 1}),
+            json!("page_view"),
+            json!({"type": "answer", "step": 21}),
+            json!({"type": "answer", "step": -1}),
+            json!({"type": "run_start", "run_uid": "x".repeat(37)}),
+            json!({"type": "result", "risk_level": "altisimo"}),
+            json!({"type": "result", "scores": {"fisica": 61}}),
+            json!({"type": "result", "scores": [1, 2]}),
+        ] {
+            assert_eq!(acepta(con(malo.clone())), None, "{malo}");
+        }
+    }
+}

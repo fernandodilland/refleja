@@ -277,3 +277,23 @@ pub async fn me(Admin(u): Admin) -> Json<Value> {
         json!({"id": u.id, "username": u.username, "last_login_at": u.last_login_at.as_ref().map(isoformat)}),
     )
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn la_cookie_se_busca_por_nombre_exacto() {
+        let mut h = HeaderMap::new();
+        assert_eq!(cookie_value(&h, "sesion"), None);
+        h.append(
+            header::COOKIE,
+            "sesion_vieja=a; mi_sesion=b".parse().unwrap(),
+        );
+        assert_eq!(cookie_value(&h, "sesion"), None);
+        // Puede llegar en otra cabecera, entre comillas y con «=» dentro.
+        h.append(header::COOKIE, "otra=1;  sesion=\"c.d==\"".parse().unwrap());
+        assert_eq!(cookie_value(&h, "sesion").as_deref(), Some("c.d=="));
+        assert_eq!(cookie_value(&h, "sesion_vieja").as_deref(), Some("a"));
+    }
+}

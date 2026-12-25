@@ -77,11 +77,13 @@ const COLS: &str = "id, age_bucket, flow_type, started, max_step, last_question_
     score_psicologica, score_fisica, score_economica, score_patrimonial, score_sexual, score_intimidacion, \
     CAST(counted AS CHAR) AS counted";
 
+/// Lee el run y bloquea su fila hasta el commit: dos lotes a la vez del mismo run se atienden en fila (si no, el
+/// segundo cuenta otra vez las preguntas o guarda encima datos viejos). Un deadlock se reintenta en `collect`.
 pub async fn get_by_uid(
     conn: &mut MySqlConnection,
     run_uid: &str,
 ) -> Result<Option<FormRun>, sqlx::Error> {
-    let q = format!("SELECT {COLS} FROM form_run WHERE run_uid = ?");
+    let q = format!("SELECT {COLS} FROM form_run WHERE run_uid = ? FOR UPDATE");
     Ok(sqlx::query_as::<_, Row>(&q)
         .bind(run_uid)
         .fetch_optional(conn)

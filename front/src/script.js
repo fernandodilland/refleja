@@ -1255,7 +1255,18 @@ function setDisguisedState(isDisguised) {
 }
 
 // --- GESTIÓN DEL FLUJO DE AYUDA URGENTE (BOTÓN ROJO) ---
+let stageBeforeUrgent = "intro"; // pantalla a la que regresa «Cancelar y volver»
+let bodyClassBeforeUrgent = "";  // sus clases (el color de fondo según el riesgo)
+
 function triggerUrgentHelp() {
+    // Si ya se estaba en la ayuda urgente, se conserva la pantalla anterior a ella
+    const visible = Object.keys(stages).find(key => key !== "resourcesSection" &&
+        stages[key] && !stages[key].classList.contains("is-hidden"));
+    if (visible && !visible.startsWith("urgent")) {
+        stageBeforeUrgent = visible;
+        bodyClassBeforeUrgent = document.body.className;
+    }
+
     // Ocultar la sección general de recursos mientras se está en la etapa de selector urgente
     stages.resourcesSection.classList.add("is-hidden");
     urgentMunicipioSelect.value = "";
@@ -1359,9 +1370,14 @@ urgentLocationForm.addEventListener("submit", (e) => {
     }
 });
 
-// Cancelar ayuda urgente
+// Cancelar ayuda urgente: vuelve a donde estaba, sin borrar el test ni el resultado
 document.getElementById("cancel-urgent-location").addEventListener("click", () => {
-    resetTest();
+    urgentMunicipioSelect.value = "";
+    urgentMunicipioSelect.dispatchEvent(new Event("change"));
+    showStage(stageBeforeUrgent);
+    document.body.className = bodyClassBeforeUrgent || `stage-${stageBeforeUrgent}`;
+    // El directorio acompaña al resultado y showStage() lo oculta
+    if (stageBeforeUrgent === "result") stages.resourcesSection.classList.remove("is-hidden");
 });
 
 // Botones de repetir / volver

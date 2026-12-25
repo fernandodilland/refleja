@@ -1484,6 +1484,10 @@ window.addEventListener("keydown", (e) => {
         }
     }
 
+    // Con una ventana abierta o el disfraz puesto, el test sigue detrás: ninguna tecla debe moverlo ni borrarlo
+    if ([modal, qrModal].some(m => m && !m.classList.contains("is-hidden")) ||
+        !disguisedSite.classList.contains("is-hidden")) return;
+
     // Ignorar si se está escribiendo en inputs o usando selects (debe ejecutarse antes que cualquier otra regla)
     if (document.activeElement && ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) {
         return;
@@ -1502,10 +1506,9 @@ window.addEventListener("keydown", (e) => {
         const introStage = document.getElementById("intro-stage");
         if (introStage && !introStage.classList.contains("is-hidden")) {
             if (e.key === "Enter" || e.key === " ") {
-                // No interceptar si el usuario está enfocando activamente los botones de la isla superior
-                if (document.activeElement && 
-                    (document.activeElement.id === "urgent-help-btn" || 
-                     document.activeElement.id === "hide-site-btn")) {
+                // No interceptar si el foco está en otro botón o enlace (911, municipios, cerrar ventana...)
+                const act = document.activeElement;
+                if (act && act !== document.body && act.id !== "start-test") {
                     return;
                 }
                 e.preventDefault();

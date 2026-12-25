@@ -41,7 +41,7 @@
       return r.json();
     }, function (e) {
       // La renovación de sesión fue rechazada: ya no hay sesión, a /acceso.
-      if (/^refresh 401/.test((e && e.message) || "")) location.replace("/acceso");
+      if (e && e.sinSesion) location.replace("/acceso");
       throw e;
     });
   }
@@ -792,8 +792,8 @@
 
   function loadStatic() {
     return Promise.all([
-      fetch("/formulario.json", { cache: "no-store" }).then(function (r) { return r.json(); }).catch(function () { return {}; }),
-      fetch("/municipios.json", { cache: "no-store" }).then(function (r) { return r.json(); }).catch(function () { return {}; }),
+      fetch("/formulario.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).catch(function () { return {}; }),
+      fetch("/municipios.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).catch(function () { return {}; }),
     ]).then(function (res) {
       var form = res[0] || {};
       if (form.questions) {

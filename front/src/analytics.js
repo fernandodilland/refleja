@@ -35,7 +35,8 @@
   // guarda en memoria: sin esto, cada respuesta abría un recorrido y cada envío un visitante nuevo.
   var MEM = {};
   function lee(k) {
-    try { return localStorage.getItem(k); } catch (e) { return k in MEM ? MEM[k] : null; }
+    if (k in MEM) return MEM[k]; // lleno: setItem falla pero getItem contesta (nada o lo viejo)
+    try { return localStorage.getItem(k); } catch (e) { return null; }
   }
   function pon(k, v) {
     try { localStorage.setItem(k, v); delete MEM[k]; } catch (e) { MEM[k] = v; }

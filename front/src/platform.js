@@ -574,7 +574,7 @@
         : (r.age_bucket === "minor" ? '<span class="chip">Menor</span>' : '<span class="chip">—</span>');
       var q = qLabel(r.last_question_id);
       var state = r.completed
-        ? '<span class="chip ' + (r.risk_level || "low") + '">' + (r.risk_level || "fin") + "</span>"
+        ? '<span class="chip ' + (r.risk_level || "low") + '">' + (RISK_LABELS[r.risk_level] || "Terminó") + "</span>"
         : "";
       return (
         '<div class="recent-item click" data-reg="rt-recent:' + idx + '">' + flowChip +

@@ -1240,6 +1240,14 @@ function renderDisguise(t) {
 
 const APP_TITLE = document.title;
 
+function cerrarModales() {
+    ["violence-modal", "qr-call-modal"].forEach(id => {
+        const modal = document.getElementById(id);
+        if (modal) modal.classList.add("is-hidden");
+    });
+    document.body.classList.remove("no-scroll");
+}
+
 function setDisguisedState(isDisguised) {
     if (isDisguised) {
         const theme = pickDisguiseTheme();
@@ -1249,12 +1257,7 @@ function setDisguisedState(isDisguised) {
         document.title = theme.title;
         try { history.replaceState(null, "", location.pathname); } catch (e) {}
         clearSession();
-        // Los modales viven fuera de #main-content: el disfraz no los tapa.
-        ["violence-modal", "qr-call-modal"].forEach(id => {
-            const modal = document.getElementById(id);
-            if (modal) modal.classList.add("is-hidden");
-        });
-        document.body.classList.remove("no-scroll");
+        cerrarModales(); // viven fuera de #main-content: el disfraz no los tapa
         // Ocultar test principal y barra flotante
         mainContent.classList.add("is-hidden");
         topIsland.classList.add("is-hidden");
@@ -1284,6 +1287,7 @@ let stageBeforeUrgent = "intro"; // pantalla a la que regresa «Cancelar y volve
 let bodyClassBeforeUrgent = "";  // sus clases (el color de fondo según el riesgo)
 
 function triggerUrgentHelp() {
+    cerrarModales(); // la isla queda encima del modal: sin esto, el selector urgente se abre detrás
     // Si ya se estaba en la ayuda urgente, se conserva la pantalla anterior a ella
     const visible = Object.keys(stages).find(key => key !== "resourcesSection" &&
         stages[key] && !stages[key].classList.contains("is-hidden"));
@@ -1495,6 +1499,9 @@ async function initApp() {
 
 // --- ACCESIBILIDAD CON TECLADO ---
 window.addEventListener("keydown", (e) => {
+    // Con el disfraz puesto no hay atajos: Retroceso volvía a guardar las respuestas y Esc reiniciaba el test
+    if (!disguisedSite.classList.contains("is-hidden")) return;
+
     // 0. Si el modal de detalles está visible, la tecla Escape lo cierra
     const modal = document.getElementById("violence-modal");
     if (modal && !modal.classList.contains("is-hidden")) {
@@ -1515,9 +1522,8 @@ window.addEventListener("keydown", (e) => {
         }
     }
 
-    // Con una ventana abierta o el disfraz puesto, el test sigue detrás: ninguna tecla debe moverlo ni borrarlo
-    if ([modal, qrModal].some(m => m && !m.classList.contains("is-hidden")) ||
-        !disguisedSite.classList.contains("is-hidden")) return;
+    // Con una ventana abierta, el test sigue detrás: ninguna tecla debe moverlo ni borrarlo
+    if ([modal, qrModal].some(m => m && !m.classList.contains("is-hidden"))) return;
 
     // Ignorar si se está escribiendo en inputs o usando selects (debe ejecutarse antes que cualquier otra regla)
     if (document.activeElement && ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) {

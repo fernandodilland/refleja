@@ -1838,8 +1838,15 @@ body.no-scroll .top-island {
 body.no-scroll .modal-overlay {
   padding-top: 5.5rem;
 }
+/* 100% = el hueco real: con 100vh, en el celular con la barra del navegador a la vista, el ✕ quedaba bajo la isla */
 body.no-scroll .modal-card {
-  max-height: min(85vh, calc(100vh - 7.5rem));
+  max-height: 100%;
+}
+@media (max-width: 560px) {
+  /* aquí la isla lleva dos renglones (llega a ~113 px) */
+  body.no-scroll .modal-overlay {
+    padding-top: 8rem;
+  }
 }
 
 /* --- MODAL SYSTEM --- */

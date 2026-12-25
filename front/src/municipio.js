@@ -118,6 +118,11 @@
       try { window.location.replace("https://www.google.com/"); }
       catch (e) { window.location.href = "https://www.google.com/"; }
     });
+    // «Ayuda urgente» baja a #emergencia: si el QR está abierto, se cierra para que se vea
+    var urgent = document.querySelector(".top-island .button-urgent");
+    if (urgent) urgent.addEventListener("click", function () {
+      if (document.body.classList.contains("no-scroll")) closeCallQRModal();
+    });
     // Tecla Escape también oculta rápidamente
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") {

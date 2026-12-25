@@ -679,7 +679,14 @@ function convertSelectToSearchable(select, placeholderText) {
                 const firstItem = listEl.querySelector(".custom-muni-select__item");
                 if (firstItem) firstItem.click();
             }
-        } else if (e.key === "Escape") {
+        }
+    });
+
+    // Escape con el foco en cualquier parte del desplegable abierto (caja, botón o lista):
+    // solo lo cierra. No debe llegar al atajo global, que borra el test.
+    container.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !panel.hidden) {
+            e.stopPropagation();
             closePanel();
             trigger.focus();
         }
@@ -777,11 +784,18 @@ function buildMuniMenu() {
             e.preventDefault();
             const first = listEl.querySelector(".muni-menu__item");
             if (first) window.location.href = first.getAttribute("href");
-        } else if (e.key === "Escape") {
+        }
+    });
+    // Escape con el foco en cualquier parte del desplegable abierto (caja, botón o lista):
+    // solo lo cierra. No debe llegar al atajo global, que borra el test.
+    menu.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !panel.hidden) {
+            e.stopPropagation();
             closeMenu();
             trigger.focus();
         }
     });
+
     // Cerrar al hacer clic fuera
     document.addEventListener("click", (e) => {
         if (!panel.hidden && !menu.contains(e.target)) closeMenu();
@@ -1294,9 +1308,11 @@ document.getElementById("start-test").addEventListener("click", () => {
     totalSteps = 0;
     scores = { psicologica: 0, fisica: 0, economica: 0, patrimonial: 0, sexual: 0, intimidacion: 0 };
     answerHistory = [];
+    // Antes de pintar: con ?edad= en la URL, renderQuestion() ya responde preguntas
+    // y esas respuestas deben caer en ESTE intento, no en uno suelto.
+    if (window.ReflejaStats) ReflejaStats.runStart();
     showStage("test");
     renderQuestion();
-    if (window.ReflejaStats) ReflejaStats.runStart();
 });
 
 // Enviar municipio en el test

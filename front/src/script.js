@@ -1054,7 +1054,7 @@ const DISGUISE_THEMES = [
             ["Cómo elegir el tono de base correcto", "Guía de Belleza · 2025"],
             ["Rutina de noche para un cabello más sano", "Cuidado y Estilo · Vol. 12"],
         ],
-        footer: "© 2025 Estudio Bella · Revista de belleza, maquillaje y estilo.",
+        footer: `© ${new Date().getFullYear()} Estudio Bella · Revista de belleza, maquillaje y estilo.`,
     },
     {
         key: "recetas",
@@ -1083,7 +1083,7 @@ const DISGUISE_THEMES = [
             ["Galletas de avena con tres ingredientes", "Repostería Fácil · 2025"],
             ["El guisado de la abuela, paso a paso", "Sabores de Casa · Vol. 8"],
         ],
-        footer: "© 2025 Cocina Casera · Recetas y consejos para el hogar.",
+        footer: `© ${new Date().getFullYear()} Cocina Casera · Recetas y consejos para el hogar.`,
     },
     {
         key: "moda",
@@ -1112,7 +1112,7 @@ const DISGUISE_THEMES = [
             ["Tendencias de color para esta temporada", "Moda al Día · 2025"],
             ["Guía de tallas: encuentra tu ajuste ideal", "Vestir Bien · Vol. 6"],
         ],
-        footer: "© 2025 Vestir Bien · Revista de moda y estilo personal.",
+        footer: `© ${new Date().getFullYear()} Vestir Bien · Revista de moda y estilo personal.`,
     },
     {
         key: "bienestar",
@@ -1141,7 +1141,7 @@ const DISGUISE_THEMES = [
             ["Cómo crear una rutina de mañana tranquila", "Bienestar Diario · 2025"],
             ["Orden en casa: un método en tres pasos", "Hogar y Calma · Vol. 9"],
         ],
-        footer: "© 2025 Vida Serena · Bienestar, hogar y vida cotidiana.",
+        footer: `© ${new Date().getFullYear()} Vida Serena · Bienestar, hogar y vida cotidiana.`,
     },
 ];
 let lastDisguiseIndex = -1;

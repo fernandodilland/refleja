@@ -68,6 +68,12 @@ function altParts(s) {
   });
 }
 
+// wa.me exige el número completo con código de país; en municipios.json van los 10 dígitos de México.
+function waNumero(s) {
+  const n = String(s || "").replace(/\D/g, "");
+  return n.length === 10 ? "52" + n : n;
+}
+
 // --- Render de una tarjeta de recurso (estático, espejo de populateResourceCard) ---
 function resourceCard(res) {
   let details = "";
@@ -93,7 +99,7 @@ function resourceCard(res) {
     });
   }
   if (res.whatsapp) {
-    links += `<a class="resource-btn resource-btn--whatsapp" href="https://wa.me/${attr(digits(res.whatsapp))}" target="_blank" rel="noopener noreferrer">💬 WhatsApp: ${esc(res.whatsapp)}</a>`;
+    links += `<a class="resource-btn resource-btn--whatsapp" href="https://wa.me/${attr(waNumero(res.whatsapp))}" target="_blank" rel="noopener noreferrer">💬 WhatsApp: ${esc(res.whatsapp)}</a>`;
   }
   if (res.link) {
     links += `<a class="resource-btn resource-btn--link" href="${attr(res.link)}" target="_blank" rel="noopener noreferrer">🔗 ${esc(res.linkLabel || "Sitio Oficial")}</a>`;

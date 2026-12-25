@@ -810,6 +810,12 @@ function buildMuniMenu() {
     renderList();
 }
 
+// wa.me exige el número completo con código de país; en municipios.json van los 10 dígitos de México.
+function waNumero(s) {
+    const n = String(s || "").replace(/\D/g, "");
+    return n.length === 10 ? "52" + n : n;
+}
+
 // --- RENDERIZADO DEL DIRECTORIO DE RECURSOS ---
 function renderResources() {
     const munData = getMunData(selectedMunicipio);
@@ -898,7 +904,7 @@ function renderResources() {
         if (res.whatsapp) {
             const waLink = document.createElement("a");
             waLink.className = "resource-btn resource-btn--whatsapp";
-            waLink.href = `https://wa.me/${res.whatsapp.replace(/\D/g, "")}`;
+            waLink.href = `https://wa.me/${waNumero(res.whatsapp)}`;
             waLink.target = "_blank";
             waLink.rel = "noopener noreferrer";
             waLink.innerHTML = `💬 WhatsApp: ${res.whatsapp}`;
@@ -1328,7 +1334,7 @@ function processUrgentHelp() {
             });
         }
         if (res.whatsapp) {
-            linksHtml += `<a href="https://wa.me/${res.whatsapp.replace(/\D/g, "")}" target="_blank" rel="noopener noreferrer" class="urgent-local-link">💬 WA: ${res.whatsapp}</a>`;
+            linksHtml += `<a href="https://wa.me/${waNumero(res.whatsapp)}" target="_blank" rel="noopener noreferrer" class="urgent-local-link">💬 WA: ${res.whatsapp}</a>`;
         }
         if (res.link) {
             linksHtml += `<a href="${res.link}" target="_blank" rel="noopener noreferrer" class="urgent-local-link">🔗 Enlace</a>`;

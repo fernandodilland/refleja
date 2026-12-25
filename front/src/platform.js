@@ -35,7 +35,12 @@
   function getJSON(path) {
     return A.authFetch(path, { cache: "no-store" }).then(function (r) {
       if (r.status === 401) { location.replace("/acceso"); throw new Error("401"); }
+      if (!r.ok) throw new Error("HTTP " + r.status); // un error no es un dato vacío
       return r.json();
+    }, function (e) {
+      // La renovación de sesión fue rechazada: ya no hay sesión, a /acceso.
+      if (/^refresh 401/.test((e && e.message) || "")) location.replace("/acceso");
+      throw e;
     });
   }
   function pct(n) { return Math.round((n || 0) * 1000) / 10 + "%"; }

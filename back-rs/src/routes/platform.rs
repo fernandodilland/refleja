@@ -4,6 +4,8 @@ use crate::error::{AppError, AppResult, ValErr};
 use crate::http::extract::Admin;
 use crate::timefmt::{isoformat, round4, utcnow};
 use axum::extract::{RawQuery, State};
+use axum::http::{header, HeaderValue};
+use axum::response::{IntoResponse, Response};
 use axum::Json;
 use chrono::{Duration, NaiveDate};
 use serde_json::{json, Map, Value};
@@ -219,6 +221,14 @@ fn rate(num: i64, den: i64) -> f64 {
     }
 }
 
+/// Datos de personas concretas (recorridos, inicios de sesión): que el navegador no los guarde en disco.
+fn sin_guardar(v: Value) -> Response {
+    let mut r = Json(v).into_response();
+    r.headers_mut()
+        .insert(header::CACHE_CONTROL, HeaderValue::from_static("no-store"));
+    r
+}
+
 // ------------------------------------------------------------ endpoints
 pub async fn overview(
     State(st): State<AppState>,
@@ -290,7 +300,7 @@ pub async fn realtime(
     State(st): State<AppState>,
     _a: Admin,
     RawQuery(raw): RawQuery,
-) -> AppResult<Json<Value>> {
+) -> AppResult<Response> {
     let mut q = Query::parse(raw);
     let window = q.int("window_seconds", ACTIVE_WINDOW_SECONDS, 5, 900);
     let limit = q.int("limit", 20, 1, 100);
@@ -325,7 +335,7 @@ pub async fn realtime(
             "seconds_ago": (now - upd).num_seconds().max(0),
         }));
     }
-    Ok(Json(json!({
+    Ok(sin_guardar(json!({
         "window_seconds": window,
         "active_visitors": active,
         "by_device": by_device,
@@ -479,7 +489,7 @@ pub async fn logins(
     State(st): State<AppState>,
     _a: Admin,
     RawQuery(raw): RawQuery,
-) -> AppResult<Json<Value>> {
+) -> AppResult<Response> {
     let mut q = Query::parse(raw);
     let limit = q.int("limit", 100, 1, 500);
     q.finish()?;
@@ -502,7 +512,7 @@ pub async fn logins(
             "created_at": isoformat(&at),
         }));
     }
-    Ok(Json(json!({"items": items})))
+    Ok(sin_guardar(json!({"items": items})))
 }
 
 pub async fn timeseries(

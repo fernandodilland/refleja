@@ -30,6 +30,21 @@
   var FLUSH_INTERVAL = 10000;  // ms: reintento periódico
   var PING_INTERVAL = 25000;   // ms: señal de vida (ventana de "activos": 90 s; oculta, el navegador la espacia a ~1/min)
 
+  // ---- almacenamiento ------------------------------------------------
+  // Si el navegador bloquea localStorage (cookies bloqueadas, algunas vistas dentro de apps), se
+  // guarda en memoria: sin esto, cada respuesta abría un recorrido y cada envío un visitante nuevo.
+  var MEM = {};
+  function lee(k) {
+    try { return localStorage.getItem(k); } catch (e) { return k in MEM ? MEM[k] : null; }
+  }
+  function pon(k, v) {
+    try { localStorage.setItem(k, v); delete MEM[k]; } catch (e) { MEM[k] = v; }
+  }
+  function quita(k) {
+    delete MEM[k];
+    try { localStorage.removeItem(k); } catch (e) {}
+  }
+
   // ---- utilidades ----------------------------------------------------
   function deviceType() {
     var ua = navigator.userAgent;
@@ -47,15 +62,13 @@
     var id = window.crypto && crypto.randomUUID
       ? crypto.randomUUID()
       : ("r-" + Date.now() + "-" + Math.random().toString(16).slice(2)).slice(0, 36);
-    try { localStorage.setItem(RUN_KEY, id); } catch (e) {}
+    pon(RUN_KEY, id);
     return id;
   }
   function getRunUid() {
-    var id = null;
-    try { id = localStorage.getItem(RUN_KEY); } catch (e) {}
-    return id || newRunUid();
+    return lee(RUN_KEY) || newRunUid();
   }
-  function clearRunUid() { try { localStorage.removeItem(RUN_KEY); } catch (e) {} }
+  function clearRunUid() { quita(RUN_KEY); }
 
   // ---- cola persistente ----------------------------------------------
   // Cada evento lleva un id local (_cid) para depurar la cola por IDENTIDAD
@@ -111,7 +124,7 @@
   var tokenFailUntil = 0; // backoff: si Turnstile/red falla, no relanzarlo en cada reintento
   function storedToken() {
     try {
-      var o = JSON.parse(localStorage.getItem(TOKEN_KEY) || "null");
+      var o = JSON.parse(lee(TOKEN_KEY) || "null");
       if (o && o.token && o.exp * 1000 > Date.now() + 60000) return o.token;
     } catch (e) {}
     return null;
@@ -131,7 +144,7 @@
       .then(function (r) { if (!r.ok) throw new Error("session " + r.status); return r.json(); })
       .then(function (d) {
         var exp = parseJwtExp(d.token) || Date.now() / 1000 + d.expires_in_days * 86400;
-        try { localStorage.setItem(TOKEN_KEY, JSON.stringify({ token: d.token, exp: exp })); } catch (e) {}
+        pon(TOKEN_KEY, JSON.stringify({ token: d.token, exp: exp }));
         inflight = null;
         tokenFailUntil = 0;
         return d.token;
@@ -147,7 +160,7 @@
     if (flushTimer) return;
     flushTimer = setTimeout(function () { flushTimer = null; flush(false); }, FLUSH_DEBOUNCE);
   }
-  function sendBatch(token, events, keepalive) {
+  function sendBatch(token, events) {
     // _cid es solo bookkeeping local: no viaja al servidor.
     var payload = events.map(function (e) {
       var c = {};
@@ -156,38 +169,49 @@
     });
     return fetch(API + "/public/collect", {
       method: "POST",
-      keepalive: !!keepalive,
+      keepalive: true, // sobrevive al cierre de la página (un lote pesa ~6 KB; el tope es 64 KB)
       headers: { "Content-Type": "application/json", "X-Refleja-Token": token },
       body: JSON.stringify({ events: payload }),
     });
   }
+  // Acciones sueltas (vistas, clics): el servidor las SUMA cada vez que llegan, así que se
+  // sacan de la cola en cuanto salen; solo regresan si el envío falló con la página viva.
+  // Los eventos de un recorrido (run) sí son idempotentes: se quedan hasta el «ok».
+  var ACCIONES = { page_view: 1, urgent_click: 1, hide_click: 1, restart: 1, directory_municipio: 1 };
+  function sacarDeCola(lista) {
+    var ids = {};
+    lista.forEach(function (e) { ids[e._cid] = true; });
+    queue = queue.filter(function (e) { return !ids[e._cid]; });
+    persistQueue();
+  }
   function flush(sync) {
     // El flush síncrono (ocultar/cerrar pestaña) NO respeta el candado: si hay
-    // uno en vuelo puede morir con la página, y es preferible arriesgar un
-    // duplicado (los eventos de run son idempotentes en el servidor) a perder
-    // un resultado por no reenviarlo con keepalive antes de cerrar.
+    // uno en vuelo puede morir con la página, y es preferible reenviar los
+    // eventos de un recorrido (idempotentes en el servidor) a perder un resultado.
     if ((flushing && !sync) || !queue.length) return Promise.resolve();
     flushing = true;
-    var batch = queue.slice(0, BATCH_SIZE);
+    var batch = [], acciones = [];
     return ensureToken()
       .then(function (token) {
-        return sendBatch(token, batch, sync).then(function (r) {
+        // El lote se arma al salir (no antes de tener token): al cerrar, el navegador
+        // dispara pagehide y visibilitychange seguidos y los dos llegan aquí.
+        batch = queue.slice(0, BATCH_SIZE);
+        if (!batch.length) return null;
+        acciones = batch.filter(function (e) { return ACCIONES[e.type]; });
+        sacarDeCola(acciones);
+        return sendBatch(token, batch).then(function (r) {
           if (r && r.status === 401) {
-            return ensureToken(true).then(function (t2) { return sendBatch(t2, batch, sync); });
+            return ensureToken(true).then(function (t2) { return sendBatch(t2, batch); });
           }
           return r;
         });
       })
       .then(function (r) {
-        if (r && r.ok) {
-          var sent = {};
-          batch.forEach(function (e) { sent[e._cid] = true; });
-          queue = queue.filter(function (e) { return !sent[e._cid]; });
-          persistQueue();
-        }
+        if (r && r.ok) { sacarDeCola(batch); acciones = []; }
       })
-      .catch(function () { /* los eventos siguen en cola; se reintenta luego */ })
+      .catch(function () { /* los eventos del recorrido siguen en cola; se reintenta luego */ })
       .then(function () {
+        if (acciones.length) { queue = acciones.concat(queue); persistQueue(); } // no llegaron: regresan
         flushing = false;
         if (queue.length) scheduleFlush();
       });

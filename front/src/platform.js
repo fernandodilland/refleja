@@ -227,7 +227,27 @@
     var out = d.toLocaleDateString("es-MX", { weekday: "short", day: "numeric", month: "short" });
     return out.charAt(0).toUpperCase() + out.slice(1);
   }
+  // El servidor solo manda los días con actividad (fechas UTC): los demás se ponen en
+  // cero, también los que van del último registro a hoy (o al «hasta» del filtro).
+  function fillDays(items) {
+    if (!items.length) return items;
+    var byDate = {};
+    items.forEach(function (d) { byDate[d.date] = d; });
+    var end = new Date().toISOString().slice(0, 10);
+    var to = $("f-to").value;
+    if (to && to < end) end = to;
+    var last = items[items.length - 1].date;
+    if (last > end) end = last;
+    var out = [];
+    var t = new Date(items[0].date + "T12:00:00Z");
+    for (var iso = items[0].date; iso <= end; iso = t.toISOString().slice(0, 10)) {
+      out.push(byDate[iso] || { date: iso, page_views: 0, form_starts: 0, form_completes: 0, minors: 0, new_visitors: 0 });
+      t.setUTCDate(t.getUTCDate() + 1);
+    }
+    return out;
+  }
   function lineChart(container, items) {
+    items = fillDays(items);
     TS.items = items;
     if (!items.length) { setHTML(container, '<p class="empty">Sin actividad registrada.</p>'); return; }
     var W = TS.W, H = TS.H, padL = TS.padL, padR = TS.padR, padT = TS.padT, padB = TS.padB;

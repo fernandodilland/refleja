@@ -83,6 +83,9 @@
           errorEl.textContent = "Error de conexión con el servidor.";
           submitBtn.disabled = false;
           submitBtn.textContent = "Entrar";
+          // El token de Turnstile es de un solo uso: pudo gastarse en este intento.
+          tsToken = null;
+          if (widgetId !== null && window.turnstile) window.turnstile.reset(widgetId);
         });
     });
   }

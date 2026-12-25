@@ -33,7 +33,9 @@
     return p.length ? "?" + p.join("&") : "";
   }
   function getJSON(path) {
-    return A.authFetch(path, { cache: "no-store" }).then(function (r) {
+    // «logins» no se guarda en el navegador (lleva nombres de usuario); lo demás pregunta con su ETag y recibe 304.
+    var cache = path.indexOf("/platform/logins") >= 0 ? "no-store" : "no-cache";
+    return A.authFetch(path, { cache: cache }).then(function (r) {
       if (r.status === 401) { location.replace("/acceso"); throw new Error("401"); }
       if (!r.ok) throw new Error("HTTP " + r.status); // un error no es un dato vacío
       return r.json();

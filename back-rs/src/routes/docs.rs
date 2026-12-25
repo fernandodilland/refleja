@@ -1,7 +1,7 @@
 //! Documentación interactiva de desarrollo (`/api/docs`, `/api/openapi.json`, `/docs/oauth2-redirect`).
 //! Solo se monta con `ENV` distinto de producción, como en `back/app/main.py:30-32`.
-//! Los archivos de `assets/` se capturaron del propio FastAPI; si cambian los endpoints,
-//! regenéralos con `scripts/refresh_openapi.sh`.
+//! Los archivos de `assets/` salieron de FastAPI y ya se editan a mano: si cambia un endpoint, cambia aquí su
+//! `openapi.json` y el caso en `tests/contrato/desarrollo.json`.
 use crate::app::AppState;
 use axum::http::{header, HeaderValue};
 use axum::response::{IntoResponse, Response};

@@ -2,21 +2,11 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Backend (uvicorn :20832)",
-      "type": "debugpy",
+      "name": "API (cargo run :20832)",
+      "type": "node-terminal",
       "request": "launch",
-      "module": "uvicorn",
-      "args": [
-        "app.main:app",
-        "--host", "127.0.0.1",
-        "--port", "20832",
-        "--reload"
-      ],
-      "cwd": "${workspaceFolder}/back",
-      "python": "${workspaceFolder}/back/.venv/bin/python",
-      "console": "integratedTerminal",
-      "justMyCode": false,
-      "preLaunchTask": "back: instalar dependencias"
+      "command": "scripts/dev.sh",
+      "cwd": "${workspaceFolder}/back-rs"
     },
     {
       "name": "Frontend (wrangler :8788)",
@@ -29,7 +19,10 @@
   "compounds": [
     {
       "name": "Refleja: front + back (local)",
-      "configurations": ["Backend (uvicorn :20832)", "Frontend (wrangler :8788)"],
+      "configurations": [
+        "API (cargo run :20832)",
+        "Frontend (wrangler :8788)"
+      ],
       "stopAll": true
     }
   ]

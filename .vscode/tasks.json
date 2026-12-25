@@ -2,23 +2,6 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "back: instalar dependencias",
-      "type": "shell",
-      "command": "python3.10 -m venv .venv && ./.venv/bin/python -m pip install --upgrade pip && ./.venv/bin/python -m pip install -r requirements.txt && ./.venv/bin/python -m app.seed",
-      "options": { "cwd": "${workspaceFolder}/back" },
-      "presentation": { "reveal": "silent", "clear": true },
-      "problemMatcher": []
-    },
-    {
-      "label": "back: correr (uvicorn :20832)",
-      "type": "shell",
-      "command": "./.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 20832 --reload",
-      "options": { "cwd": "${workspaceFolder}/back" },
-      "dependsOn": ["back: instalar dependencias"],
-      "presentation": { "reveal": "always", "panel": "dedicated" },
-      "problemMatcher": []
-    },
-    {
       "label": "back-rs: MariaDB local (start)",
       "type": "shell",
       "command": "scripts/mariadb_local.sh start && scripts/apply_schema.sh refleja_dev",
@@ -36,9 +19,9 @@
       "problemMatcher": []
     },
     {
-      "label": "back-rs: pruebas diferenciales Python vs Rust",
+      "label": "back-rs: contrato HTTP (respuestas guardadas)",
       "type": "shell",
-      "command": "cargo build --release && RS_PROFILE=release python3 tests/contract/diff.py",
+      "command": "scripts/mariadb_local.sh start && cargo test --release --test contrato -- --test-threads=1",
       "options": { "cwd": "${workspaceFolder}/back-rs" },
       "presentation": { "reveal": "always", "panel": "dedicated" },
       "problemMatcher": []
@@ -53,7 +36,7 @@
     },
     {
       "label": "Refleja: front + back (local)",
-      "dependsOn": ["back: correr (uvicorn :20832)", "front: correr (wrangler :8788)"],
+      "dependsOn": ["back-rs: correr (cargo run :20832)", "front: correr (wrangler :8788)"],
       "dependsOrder": "parallel",
       "problemMatcher": []
     }

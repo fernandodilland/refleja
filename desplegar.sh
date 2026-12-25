@@ -5,9 +5,7 @@ set -Eeuo pipefail
 #  desplegar.sh — despliegue de la API de Refleja (Rust) desde la Mac.
 #
 #    ./desplegar.sh back          compila (con gates), sube y activa la API Rust en el puerto 20834
-#    ./desplegar.sh dia-d         corte Python → Rust (apaga y bloquea refleja-api.service y despliega)
 #    ./desplegar.sh revertir      vuelve a la release Rust anterior
-#    ./desplegar.sh deshacer      vuelve al Python (en el puerto 20834; CloudPanel no se toca)
 #    ./desplegar.sh simulacro     todo menos cambiar algo en el servidor
 #    ./desplegar.sh verificar     solo comprueba que todo responde
 #
@@ -43,10 +41,8 @@ verificar() {
 
 case "$OBJETIVO" in
   back)      back-rs/scripts/desplegar.sh --limpiar && verificar ;;
-  dia-d)     back-rs/scripts/compilar.sh >/dev/null && back-rs/scripts/dia-d.sh && verificar && back-rs/scripts/limpiar.sh ;;
   revertir)  back-rs/scripts/desplegar.sh --revertir && verificar ;;
-  deshacer)  back-rs/scripts/dia-d.sh --deshacer && verificar ;;
   simulacro) back-rs/scripts/desplegar.sh --simulacro ;;
   verificar) verificar ;;
-  *) sed -n 4,14p "$0"; exit 2 ;;
+  *) sed -n 4,12p "$0"; exit 2 ;;
 esac

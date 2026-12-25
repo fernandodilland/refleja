@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Desarrollo "cero configuración" (equivalente a `python -m app.seed` + uvicorn del backend Python):
+# Desarrollo "cero configuración" (base, esquema, admin y API de un jalón):
 #   1) arranca MariaDB local efímera  2) crea/actualiza el esquema  3) crea un admin de DESARROLLO
 #   4) corre la API en 127.0.0.1:20832 con ENV=development y DEV_BYPASS_TURNSTILE=true.
 # Admin local (solo esta BD de desarrollo): usuario `admin`, contraseña `admin-dev-local`.

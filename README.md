@@ -72,9 +72,9 @@ refleja/
 │   ├── src/llms.txt, llms-full.txt, robots.txt   # para rastreadores/LLM del sitio público (no son docs del repo)
 │   ├── generate.js           # genera páginas por municipio + sitemap
 │   └── package.json, wrangler.toml
-├── back-rs/          # API Rust (Axum/Tokio/SQLx) = PRODUCCIÓN (api.refleja.org, :20834). README.md: correr, verificar, desplegar, servidor, legado Python
-├── back/             # API FastAPI Python 3.10: APAGADA en prod; se conserva como oráculo de back-rs/tests/contract/diff.py (retirarla = TASK-0050, solo con permiso del dueño)
-├── docs/migration/   # README.md = referencia consolidada (contratos, endpoints, datos, seguridad, ADR, pruebas, cutover) · tareas.md = 50 fichas condensadas · evidence/ = sondas del Python (benchmark en README §9)
+├── back-rs/          # API Rust (Axum/Tokio/SQLx) = PRODUCCIÓN (api.refleja.org, :20834). README.md: correr, verificar, desplegar, servidor
+├── back/             # solo un aviso: en el servidor aquí vive el .env de la API; NO borrar allá (el Python se retiró: etiqueta python-backend-final)
+├── docs/migration/   # README.md = referencia consolidada (contratos, endpoints, datos, seguridad, ADR, pruebas, cutover) · tareas.md = 50 fichas condensadas
 ├── AGENTS.md         # bloque «Flujo PC» (comandos `dev …`); lo genera flujo-pc-docs.py: no editar a mano
 └── desplegar.sh      # OBSOLETO (Mac + root); no usar
 ```
@@ -85,7 +85,7 @@ Lectura sugerida: `AGENTS.md` → este README → `back-rs/README.md` → `docs/
 
 ## Correr en local
 
-Front: `cd front && npm install && npm run dev` (wrangler dev, `http://localhost:8788`). Back: `back-rs/scripts/dev.sh` (MariaDB local + esquema + admin `admin`/`admin-dev-local` + API en `http://localhost:20832`). VS Code: F5 → «Refleja: front + back (local)» levanta el back **Python** (`.vscode/launch.json`, `cwd back`, SQLite); para Rust hay una tarea `back-rs: correr (cargo run :20832)` en `.vscode/tasks.json`. El front detecta el entorno: local → `localhost:20832`; `*.refleja.org` → `https://api.refleja.org/api`. Detalle, verificación y despliegue del back: [`back-rs/README.md`](back-rs/README.md); contratos y estado de la migración a Rust (en producción desde el 18 oct 2026): [`docs/migration/README.md`](docs/migration/README.md).
+Front: `cd front && npm install && npm run dev` (wrangler dev, `http://localhost:8788`). Back: `back-rs/scripts/dev.sh` (MariaDB local + esquema + admin `admin`/`admin-dev-local` + API en `http://localhost:20832`). VS Code: F5 → «Refleja: front + back (local)» levanta la API con `back-rs/scripts/dev.sh` y el front (`.vscode/launch.json`). El front detecta el entorno: local → `localhost:20832`; `*.refleja.org` → `https://api.refleja.org/api`. Detalle, verificación y despliegue del back: [`back-rs/README.md`](back-rs/README.md); contratos y estado de la migración a Rust (en producción desde el 18 oct 2026): [`docs/migration/README.md`](docs/migration/README.md).
 
 ---
 
@@ -101,7 +101,7 @@ Configuración del Worker en Cloudflare (*Workers & Pages → refleja → Settin
 | Root directory | `front` |
 | Build command | `npm run build` (regenera páginas de municipio + sitemap) |
 | Deploy command | `npx wrangler deploy` |
-| Build watch paths | incluir `front/*` (los cambios en `back/` no redespliegan el sitio) |
+| Build watch paths | incluir `front/*` (los cambios en `back-rs/` no redespliegan el sitio) |
 
 Manual (evitar; en la PC Debian el flujo es push a `main`):
 

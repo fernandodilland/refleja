@@ -4,18 +4,19 @@
 # Alias de ~/.ssh/config que entra como root (mismo que sistema.fernandodilland y correo.fractory.mx).
 ALIAS_SSH=hivelocity
 
-# Usuario del sitio en CloudPanel: el MISMO que ejecuta la API Python.
+# Usuario del sitio en CloudPanel: el que ejecuta la API.
 USUARIO_SITIO=refleja-api
 DOMINIO_SITIO=api.refleja.org
 BASE=/home/refleja-api/htdocs/api.refleja.org
 
-# Carpeta `back/` del Python: de aquí se LEE su .env (nunca se escribe) y es el directorio de trabajo.
+# Carpeta `back/`: aquí vive el .env de la API (se lee, nunca se escribe) y es su directorio de trabajo. El nombre de la
+# variable es de cuando ahí corría el Python; la ficha del servidor la pasa así.
 RAIZ_PYTHON=/home/refleja-api/htdocs/api.refleja.org/back
 
 # Dónde viven los binarios Rust (releases/<id> + enlace `actual`). Dentro de htdocs para que entre en los respaldos.
 INSTALACION=/home/refleja-api/htdocs/api.refleja.org/back-rs/prod
 
-# Puerto de la API Rust (CloudPanel → App Port). 20832 es el del Python y está prohibido aquí.
+# Puerto de la API Rust (CloudPanel → App Port). 20832 era el del Python y el instalador no lo acepta.
 PUERTO=20834
 
 # Releases que se conservan para volver atrás.

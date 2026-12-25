@@ -2,12 +2,11 @@
 # Compila EN LA MAC el binario Linux de la API de Refleja y arma el paquete que se sube al servidor.
 # El servidor no tiene ni necesita Rust (mismo patrón que sistema.fernandodilland y correo.fractory.mx).
 #
-#   back-rs/scripts/compilar.sh            # gates (fmt, clippy, pruebas, audit, paridad con Python) + binarios + paquete
+#   back-rs/scripts/compilar.sh            # gates (fmt, clippy, pruebas, audit, contrato HTTP) + binarios + paquete
 #   back-rs/scripts/compilar.sh --rapido   # sin gates (solo para repetir un empaquetado)
 #
 # Requisitos (una vez): rustup target add x86_64-unknown-linux-gnu, brew install zig,
-# cargo install cargo-zigbuild --locked; para el gate de paridad: MariaDB local (scripts/mariadb_local.sh)
-# y ../back/.venv (Python 3.10).
+# cargo install cargo-zigbuild --locked; para el contrato: MariaDB local (scripts/mariadb_local.sh).
 #
 # Resultado: back-rs/dist/refleja-api-rs-<version>-<fecha>-<commit>.tar.gz (y el enlace dist/ultimo.tar.gz) con
 #   bin/refleja-api  bin/refleja-admin   systemd/   migraciones/ (esquema de referencia)   instalar-en-servidor.sh   VERSION   SHA256SUMS
@@ -36,6 +35,7 @@ if [[ "${1:-}" != "--rapido" ]]; then
   log "Gates: fmt, clippy (-D warnings) y pruebas"
   cargo fmt --all --check
   cargo clippy --all-targets --locked -- -D warnings
+  cargo clippy --test contrato --locked -- -D warnings
   salida="$(cargo test --locked 2>&1)" || { echo "$salida" >&2; err "fallan las pruebas"; exit 1; }
   total="$(grep -Eo '^test result: ok\. [0-9]+ passed' <<<"$salida" | awk '{s+=$4} END {print s+0}')"
   [[ "$total" -gt 0 ]] || { err "no se ejecutó ninguna prueba"; exit 1; }
@@ -45,13 +45,9 @@ if [[ "${1:-}" != "--rapido" ]]; then
   else
     log "AVISO: cargo-audit no está instalado (brew install cargo-audit); se omite"
   fi
-  log "Gate de paridad: la misma batería de peticiones contra el Python y el Rust (MariaDB local)"
   scripts/mariadb_local.sh start >/dev/null
-  cargo build --release --locked >&2
-  RS_BIN="${CARGO_TARGET_DIR}/release/refleja-api" python3 tests/contract/diff.py >&2 \
-    || { err "la paridad con el backend Python falló"; exit 1; }
   log "Contrato: las respuestas guardadas en tests/contrato contra el binario (MariaDB local)"
-  cargo test --release --locked --test contrato -- --include-ignored --test-threads=1 >&2 \
+  cargo test --release --locked --test contrato -- --test-threads=1 >&2 \
     || { err "la API ya no contesta lo mismo que el contrato guardado"; exit 1; }
 fi
 

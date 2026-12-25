@@ -4,8 +4,9 @@
 *.env.local
 back/seed.sql
 back/migration.sql
+# back/ del servidor: ahí vive el .env de la API (ver back/LEEME.md)
 
-# === Python ===
+# === Python (retirado; el servidor conserva back/venv) ===
 .venv/
 venv/
 venv.new/

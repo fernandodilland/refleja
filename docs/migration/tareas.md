@@ -1,6 +1,6 @@
 # Migración Python→Rust: resumen de las 50 fichas de tarea (TASK-0001…0050)
 
-Condensado de `tasks/TASK-*.md` (borradas; íntegras en git: `git log --diff-filter=D -- docs/migration/tasks`). Estado: 0001/0002/0003/0005 = «fuera de alcance local» (datos de servidor; 0002 resuelta de hecho por `refleja-api --check`, 0001 no se midió); 0050 (retirar `back/`) = pendiente, solo con autorización del dueño; el resto `completada`. Formato por tarea: `deps` = TASK-ids previos; `alcance` = lo que se construyó; `invariantes` = contratos que no deben romperse. Contexto general: `README.md` (este directorio).
+Condensado de `tasks/TASK-*.md` (borradas; íntegras en git: `git log --diff-filter=D -- docs/migration/tasks`). Estado: 0001/0002/0003/0005 = «fuera de alcance local» (datos de servidor; 0002 resuelta de hecho por `refleja-api --check`, 0001 no se midió); 0050 (retirar `back/`) = hecha en el repo el 25-dic-2026 (lo del servidor: README §13); el resto `completada`. Formato por tarea: `deps` = TASK-ids previos; `alcance` = lo que se construyó; `invariantes` = contratos que no deben romperse. Contexto general: `README.md` (este directorio).
 
 ### 0001 Medir la línea base real de recursos del backend Python en producción
 estado=parcialmente resuelta por el despliegue (2026-10-18); deps=ninguna
@@ -248,6 +248,6 @@ estado=completada; deps=0044
 - invariantes: El puerto local de desarrollo sigue siendo 20832 (el front lo asume).
 
 ### 0050 Retirar el backend Python (solo con autorización explícita tras un cutover estable)
-estado=fuera del alcance local (checklist de despliegue del propietario); deps=0048
+estado=completada en el repo (25-dic-2026, autorizada por el dueño); lo del servidor, en README §13; deps=0048
 - alcance: Crear una etiqueta git del último commit con Python (`python-backend-final`), retirar `back/`, `back/deploy*`, referencias en docs y `.gitignore`, y actualizar `README.md`. ‖ Verificar que nada del front o de la documentación referencia `back/`.
 - invariantes: Reversible vía la etiqueta git.

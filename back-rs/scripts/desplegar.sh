@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Despliegue de la API Rust de Refleja desde la Mac: compila aquí, sube el paquete y lo activa allí
 # (patrón de sistema.fernandodilland/rust/deploy y correo.fractory.mx). El servidor no compila ni tiene Rust.
-# NO toca la unidad del Python: el corte lo hace dia-d.sh.
+# RAIZ_PYTHON es back/, la carpeta con el .env de la API: se lee, nunca se escribe ni se borra (el nombre es de antes).
 #
 #   back-rs/scripts/desplegar.sh                 # compilar (con gates) + subir + activar
 #   back-rs/scripts/desplegar.sh --simulacro     # todo menos cambiar algo en el servidor

@@ -1,11 +1,12 @@
 //! Contrato HTTP de la API: repite contra el binario real las peticiones guardadas en `tests/contrato/*.json` y compara
 //! estado, cabeceras, cuerpo y tablas con lo que contestaba el backend Python que esta API reemplazó.
 //!
-//! Las referencias se grabaron del Python de verdad el 25-dic-2026 (cada archivo lo dice en `que_es`). Son el contrato: si
+//! Las referencias se grabaron del Python de verdad el 25-dic-2026 (cada archivo lo dice en `que_es`; el grabador está en la
+//! etiqueta `python-backend-final`, `back-rs/tests/contract/grabar.py`). Son el contrato: si
 //! un cambio a propósito las hace fallar, se edita a mano el caso que cambió y se explica en el commit.
 //!
-//! Necesita MariaDB: `scripts/mariadb_local.sh start` y `cargo test --release --test contrato -- --ignored`. Lo corre
-//! `scripts/compilar.sh`. Van con `ignore` para que un `cargo test` sin base no falle; nunca se saltan en silencio.
+//! Necesita MariaDB: `scripts/mariadb_local.sh start` y `cargo test --release --test contrato -- --test-threads=1`. La corre
+//! siempre `scripts/compilar.sh`; sin base, truena.
 //! Todos los datos son inventados y no se lee ningún `.env`.
 use base64::engine::general_purpose::URL_SAFE_NO_PAD;
 use base64::Engine;
@@ -676,27 +677,23 @@ async fn repite(archivo: &str) {
 }
 
 #[tokio::test]
-#[ignore = "necesita scripts/mariadb_local.sh start; la corre scripts/compilar.sh"]
 async fn desarrollo() {
     repite("desarrollo").await;
 }
 
 #[tokio::test]
-#[ignore = "necesita scripts/mariadb_local.sh start; la corre scripts/compilar.sh"]
 async fn produccion() {
     repite("produccion").await;
 }
 
 /// Sesiones y fichas que emitió el Python (PyJWT) siguen valiendo, y su reuso se detecta.
 #[tokio::test]
-#[ignore = "necesita scripts/mariadb_local.sh start; la corre scripts/compilar.sh"]
 async fn fichas_de_python() {
     repite("fichas_de_python").await;
 }
 
 /// En producción no arranca con secretos por defecto o cortos, y dice cuál es.
 #[tokio::test]
-#[ignore = "necesita scripts/mariadb_local.sh start; la corre scripts/compilar.sh"]
 async fn arranque() {
     let d = lee("arranque");
     // Con una base que sí sirve: que lo que lo detenga sea el secreto y no la conexión.

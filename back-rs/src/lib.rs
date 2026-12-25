@@ -1,5 +1,5 @@
 //! Refleja API — reescritura en Rust del backend FastAPI (`back/`).
-//! Cada módulo cita la ubicación del código Python que replica.
+//! Cada módulo cita el código Python que replica. Ya no está en el árbol: `git show python-backend-final:back/app/main.py`.
 pub mod app;
 pub mod client;
 pub mod config;

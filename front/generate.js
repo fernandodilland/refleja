@@ -378,6 +378,14 @@ ${header()}
     <h1>Municipios de Nuevo León</h1>
     <p class="muni-hero__lead">Encuentra los <strong>medios de apoyo a la violencia de género</strong> en cada uno de los 51 municipios de Nuevo León. Selecciona tu municipio para ver teléfonos, WhatsApp, correos y oficinas de apoyo gratuitas y confidenciales.</p>
 
+    <div class="muni-emergency" id="emergencia">
+      <div class="muni-emergency__text">
+        <strong>¿Estás en peligro ahora?</strong>
+        <span>Llama sin costo, disponible 24/7 en todo México.</span>
+      </div>
+      <a class="muni-emergency__call" href="tel:911">911 <span>Emergencias</span></a>
+    </div>
+
     <div class="muni-index-search-wrap">
       <span class="muni-menu__search-icon" aria-hidden="true">🔎</span>
       <input id="muni-index-search" class="muni-index-search" type="text" placeholder="Buscar tu municipio…" autocomplete="off" aria-label="Buscar municipio" />

@@ -2384,6 +2384,7 @@ button:focus-visible,
   line-height: 1.65;
 }
 .muni-emergency {
+  scroll-margin-top: 8.5rem; /* «Ayuda Urgente» salta aquí: que la barra fija (dos filas en celular) no lo tape */
   display: flex;
   flex-wrap: wrap;
   align-items: center;

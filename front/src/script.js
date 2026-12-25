@@ -717,6 +717,13 @@ function convertSelectToSearchable(select, placeholderText) {
             }
         }
     });
+
+    // El select obligatorio está oculto y el navegador no puede mostrar su aviso al
+    // enviar sin municipio: en su lugar se abre la lista para elegirlo.
+    select.addEventListener("invalid", (e) => {
+        e.preventDefault();
+        openPanel();
+    });
 }
 
 // Construye el menú desplegable buscable de municipios
@@ -1252,24 +1259,32 @@ function triggerUrgentHelp() {
     // Ocultar la sección general de recursos mientras se está en la etapa de selector urgente
     stages.resourcesSection.classList.add("is-hidden");
     urgentMunicipioSelect.value = "";
+    urgentMunicipioSelect.dispatchEvent(new Event("change")); // actualiza el texto visible
     showStage("urgentLocation");
 }
 
 function processUrgentHelp() {
     const code = urgentMunicipioSelect.value;
     const munData = getMunData(code);
-    const hasMunicipal = munData.resources && munData.resources.length > 0;
+    // "otro" («No vivo en Nuevo León») no es un municipio: su único recurso es un aviso sin teléfono.
+    const fueraDeNL = code === "otro";
+    const hasMunicipal = !fueraDeNL && munData.resources && munData.resources.length > 0;
 
     // Asignar título de urgencia local
     document.getElementById("urgent-local-title").textContent = hasMunicipal
         ? `Recursos en ${munData.name}`
-        : `Apoyo para ${munData.name} (estatal)`;
+        : (fueraDeNL ? "Apoyo en todo México" : `Apoyo para ${munData.name} (estatal)`);
 
     // Poblar lista local urgente. Si no hay instancia municipal, mostrar recursos estatales.
     const listContainer = document.getElementById("urgent-local-list");
     listContainer.innerHTML = "";
 
-    const urgentList = hasMunicipal ? munData.resources : estatalNLResources;
+    // Las líneas nacionales (menos el 911, que ya está al lado) van siempre: atienden
+    // las 24 horas y las oficinas municipales no. Fuera de Nuevo León no se dan
+    // recursos estatales, igual que en el directorio de resultados.
+    const lineas24h = nationalResources.filter(res => res.contact && res.contact !== "911");
+    const locales = hasMunicipal ? munData.resources : (fueraDeNL ? [] : estatalNLResources);
+    const urgentList = locales.concat(lineas24h);
     urgentList.forEach(res => {
         const item = document.createElement("div");
         item.className = "urgent-local-item";
@@ -1277,6 +1292,17 @@ function processUrgentHelp() {
         let linksHtml = "";
         if (res.contact) {
             linksHtml += `<a href="tel:${res.contact.replace(/\D/g, "")}" class="urgent-local-link">📞 ${res.contact}</a>`;
+        }
+        // Teléfonos alternos: «Atención 24/7: 828 269 1900», «Emergencia jurídica: … · Urgencia…».
+        // Lo que no termina en un teléfono de 10 dígitos («Ext. 53621 y 53648») va sin enlace.
+        if (res.altContact) {
+            res.altContact.split("·").forEach(parte => {
+                const alt = parte.trim();
+                const num = alt.match(/[\d ]*$/)[0].replace(/\D/g, "");
+                linksHtml += num.length === 10
+                    ? `<a href="tel:${num}" class="urgent-local-link">📞 ${alt}</a>`
+                    : `<span>${alt}</span>`;
+            });
         }
         if (res.whatsapp) {
             linksHtml += `<a href="https://wa.me/${res.whatsapp.replace(/\D/g, "")}" target="_blank" rel="noopener noreferrer" class="urgent-local-link">💬 WA: ${res.whatsapp}</a>`;

@@ -7,4 +7,8 @@ ignore = [
   # y se conecta a MariaDB por loopback (127.0.0.1) con mysql_native_password. No existe versión corregida.
   # Revisar al actualizar sqlx.
   "RUSTSEC-2023-0071",
+  # RUSTSEC-2026-0459 (SQLite en C, libsqlite3-sys 0.30): NO se compila. Cargo.lock lo anota porque las macros de sqlx
+  # lo traen como opción, pero aquí solo se usa la función «mysql»: `cargo tree --target all -e all -i libsqlite3-sys`
+  # sale vacío y el binario no lleva SQLite. Quitar esta línea al subir a una sqlx que pida libsqlite3-sys >= 0.39.
+  "RUSTSEC-2026-0459",
 ]

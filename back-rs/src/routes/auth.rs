@@ -136,8 +136,11 @@ pub async fn login(
         return Err(AppError::forbidden("Verificación anti-bot fallida."));
     }
 
-    let mut tx = st.pool.begin().await?;
-    let user = admin::user_by_username(&mut tx, &username).await?;
+    // La conexión se suelta antes de Argon2 (64 MiB y uno a la vez): en la fila no se retiene la base.
+    let user = {
+        let mut conn = st.pool.acquire().await?;
+        admin::user_by_username(&mut conn, &username).await?
+    };
     // Siempre se ejecuta un Argon2 (hash real o señuelo): el tiempo no revela si el usuario existe.
     let valid = match &user {
         Some(u) if u.is_active => {
@@ -162,6 +165,7 @@ pub async fn login(
     } else {
         None
     };
+    let mut tx = st.pool.begin().await?;
     admin::set_login(&mut tx, user.id, new_hash.as_deref()).await?;
 
     // Historial de inicio de sesión (datos generales, sin IP).

@@ -255,7 +255,7 @@
     });
   }
 
-  // --- GEOLOCALIZACIÓN Y REVERSE GEOCODING CON IP FALLBACK ---
+  // --- UBICACIÓN (SOLO CUANDO LA PERSONA LA PIDE) ---
   // Recuerda la ubicación detectada durante la sesión (hasta cerrar el navegador).
   var GEO_CACHE_KEY = "refleja_geo_muni";
 
@@ -291,7 +291,6 @@
                (normState === "nle");
 
     if (!isNL) {
-      console.log("Ubicación fuera de Nuevo León:", muniName, stateName);
       return false;
     }
 
@@ -334,7 +333,6 @@
 
     // Guardar en la sesión para no volver a consultar la API en próximas entradas.
     saveCachedGeo(muniName, stateName);
-    console.log("Municipio detectado y destacado: " + muniName);
     return true;
   }
 
@@ -352,102 +350,42 @@
       return;
     }
 
-    // Fallback de geolocalización por IP
-    var ipFallbackCalled = false;
-    function fallbackIPGeolocation() {
-      if (ipFallbackCalled) return;
-      ipFallbackCalled = true;
-      console.log("Iniciando geolocalización silenciosa por IP...");
-      fetch("https://freeipapi.com/api/json")
-        .then(function (res) {
-          if (!res.ok) throw new Error("HTTP error " + res.status);
-          return res.json();
-        })
-        .then(function (data) {
-          if (data && data.cityName && data.regionName) {
-            highlightMunicipality(data.cityName, data.regionName);
-          } else {
-            return fetch("https://ipapi.co/json/").then(function(r) { return r.json(); });
-          }
-        })
-        .then(function (data) {
-          if (data && data.city && data.region) {
-            highlightMunicipality(data.city, data.region);
-          }
-        })
-        .catch(function (err) {
-          console.warn("Todos los métodos de geolocalización de respaldo fallaron:", err);
-        });
+    // Solo si la persona lo pide con el botón. Nunca por IP ni al abrir la página:
+    // este directorio lo consulta gente en riesgo y un "no" al permiso es un no.
+    if (!("geolocation" in navigator)) return;
+    var LABEL = "📍 Encontrar mi municipio (consulta tu zona aproximada en OpenStreetMap)";
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "link-button";
+    btn.textContent = LABEL;
+    grid.parentNode.insertBefore(btn, grid);
+
+    function fail() {
+      btn.disabled = false;
+      btn.textContent = "No se pudo ubicar tu municipio. Búscalo por su nombre.";
     }
 
-    // Función principal para correr geolocalización HTML5
-    var html5Success = false;
-    function runHTML5Geolocation(timeoutMs) {
-      if (html5Success) return;
-
+    btn.addEventListener("click", function () {
+      btn.disabled = true;
+      btn.textContent = "Ubicando…";
       navigator.geolocation.getCurrentPosition(function (position) {
-        html5Success = true;
-        var lat = position.coords.latitude;
-        var lon = position.coords.longitude;
-
+        // Dos decimales (alrededor de 1 km): alcanza para el municipio y no revela el domicilio.
+        var lat = position.coords.latitude.toFixed(2);
+        var lon = position.coords.longitude.toFixed(2);
         fetch("https://nominatim.openstreetmap.org/reverse?lat=" + lat + "&lon=" + lon + "&format=json&addressdetails=1")
-          .then(function (res) { 
-            if (!res.ok) throw new Error("Nominatim HTTP " + res.status);
-            return res.json(); 
+          .then(function (res) {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return res.json();
           })
           .then(function (data) {
-            if (data && data.address) {
-              var muniName = data.address.municipality || data.address.city || data.address.town || data.address.village || data.address.county || "";
-              var state = data.address.state || "";
-              highlightMunicipality(muniName, state);
-            } else {
-              fallbackIPGeolocation();
-            }
+            var a = (data && data.address) || {};
+            var muniName = a.municipality || a.city || a.town || a.village || a.county || "";
+            if (highlightMunicipality(muniName, a.state || "")) btn.remove();
+            else fail();
           })
-          .catch(function (err) {
-            console.warn("Nominatim reverse geocoding falló o fue bloqueado, usando IP fallback...", err);
-            fallbackIPGeolocation();
-          });
-      }, function (err) {
-        console.warn("Geolocalización del navegador denegada o fallida, usando IP fallback...", err.message);
-        fallbackIPGeolocation();
-      }, {
-        timeout: timeoutMs,
-        maximumAge: 300000
-      });
-    }
-
-    // Orquestación inteligente de permisos
-    if ("geolocation" in navigator) {
-      if (navigator.permissions && navigator.permissions.query) {
-        navigator.permissions.query({ name: 'geolocation' }).then(function (status) {
-          console.log("Permiso de localización actual:", status.state);
-          if (status.state === 'prompt') {
-            // Primera vez: damos 25 segundos para interactuar con la alerta del navegador
-            runHTML5Geolocation(25000);
-            
-            // Escuchar cambios de permiso dinámicos
-            status.onchange = function () {
-              if (this.state === 'granted') {
-                runHTML5Geolocation(5000);
-              } else if (this.state === 'denied') {
-                fallbackIPGeolocation();
-              }
-            };
-          } else if (status.state === 'granted') {
-            runHTML5Geolocation(5000);
-          } else {
-            fallbackIPGeolocation();
-          }
-        }).catch(function () {
-          runHTML5Geolocation(10000);
-        });
-      } else {
-        runHTML5Geolocation(12000);
-      }
-    } else {
-      fallbackIPGeolocation();
-    }
+          .catch(fail);
+      }, fail, { timeout: 10000, maximumAge: 300000 });
+    });
   }
 
   // Aplicar de inmediato la ubicación ya conocida (antes de DOMContentLoaded y del

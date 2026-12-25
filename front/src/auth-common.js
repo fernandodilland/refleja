@@ -33,7 +33,11 @@ window.ReflejaAuth = (function () {
     if (_refreshing) return _refreshing;
     _refreshing = fetch(API + "/auth/refresh", { method: "POST", credentials: "include" })
       .then(function (r) {
-        if (!r.ok) throw new Error("refresh " + r.status);
+        if (!r.ok) {
+          var err = new Error("refresh " + r.status);
+          err.sinSesion = r.status === 401; // ya no hay sesión: no es un tropiezo de red
+          throw err;
+        }
         return r.json();
       })
       .then(function (d) {

@@ -624,7 +624,12 @@
       lineChart("ts-chart", res[4].items);
       renderRealtime(res[5], res[0]);
       stamp();
-    }).catch(function () { /* transitorio: se reintenta en el siguiente tick */ })
+    }).catch(function (e) {
+      // Sin sesión (vencida, cerrada en otra pestaña o revocada): fuera los datos de la pantalla y
+      // no insistir (cada refresh con una cookie ya rotada revoca las demás sesiones).
+      if (e && e.sinSesion) { stopAuto(); location.replace("/acceso"); }
+      /* lo demás es transitorio: se reintenta en el siguiente tick */
+    })
       .finally(function () { inflight = false; });
   }
   function startAuto() {

@@ -194,11 +194,17 @@ impl RunFilters {
     }
 }
 
-async fn count_runs(st: &AppState, extra: &str, f: &RunFilters) -> Result<i64, sqlx::Error> {
-    let mut qb =
-        QueryBuilder::<MySql>::new(format!("SELECT COUNT(id) FROM form_run WHERE 1=1 {extra}"));
+/// Totales de `form_run` en una sola pasada: (todos, empezados, terminados, menores).
+async fn count_runs(st: &AppState, f: &RunFilters) -> Result<(i64, i64, i64, i64), sqlx::Error> {
+    let mut qb = QueryBuilder::<MySql>::new(
+        "SELECT COUNT(id), CAST(COALESCE(SUM(started = 1), 0) AS SIGNED), \
+         CAST(COALESCE(SUM(completed = 1), 0) AS SIGNED), \
+         CAST(COALESCE(SUM(age_bucket = 'minor'), 0) AS SIGNED) FROM form_run WHERE 1=1",
+    );
     f.push(&mut qb);
-    qb.build_query_scalar::<i64>().fetch_one(&st.pool).await
+    qb.build_query_as::<(i64, i64, i64, i64)>()
+        .fetch_one(&st.pool)
+        .await
 }
 
 async fn scalar(st: &AppState, sql: &str) -> Result<i64, sqlx::Error> {
@@ -230,10 +236,7 @@ pub async fn overview(
             .bind(cutoff)
             .fetch_one(&st.pool)
             .await?;
-    let total_runs = count_runs(&st, "", &f).await?;
-    let started = count_runs(&st, "AND started = 1", &f).await?;
-    let completed = count_runs(&st, "AND completed = 1", &f).await?;
-    let minors = count_runs(&st, "AND age_bucket = 'minor'", &f).await?;
+    let (total_runs, started, completed, minors) = count_runs(&st, &f).await?;
     let started_visitors = scalar(&st, "SELECT COUNT(DISTINCT visitor_id) FROM form_run WHERE started = 1 AND visitor_id IS NOT NULL").await?;
     let entered_not_started = (total_visitors - started_visitors).max(0);
     let repeat_visitors = scalar(

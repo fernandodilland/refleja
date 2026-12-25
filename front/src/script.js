@@ -72,6 +72,8 @@ const SESSION_KEY = "refleja_session";
 const SESSION_TIMEOUT_MS = 15 * 60 * 1000; // 15 minutos
 
 function saveSession() {
+    // Con el disfraz puesto no se vuelve a guardar nada en el equipo.
+    if (disguisedSite && !disguisedSite.classList.contains("is-hidden")) return;
     try {
         const session = {
             timestamp: Date.now(),
@@ -1197,6 +1199,8 @@ function renderDisguise(t) {
       </footer>`;
 }
 
+const APP_TITLE = document.title;
+
 function setDisguisedState(isDisguised) {
     if (isDisguised) {
         const theme = pickDisguiseTheme();
@@ -1206,6 +1210,10 @@ function setDisguisedState(isDisguised) {
         topIsland.classList.add("is-hidden");
         // Mostrar disfraz
         disguisedSite.classList.remove("is-hidden");
+        // Borrar las respuestas guardadas: si alguien recarga, no reaparece el resultado
+        clearSession();
+        // La pestaña no debe seguir diciendo "Violencia de Género"
+        document.title = theme.title;
         // Fondo del body a juego con el tema
         document.body.style.background = theme.bg;
         document.body.style.minHeight = "100vh";
@@ -1219,6 +1227,9 @@ function setDisguisedState(isDisguised) {
         topIsland.classList.remove("is-hidden");
         // Ocultar disfraz
         disguisedSite.classList.add("is-hidden");
+        document.title = APP_TITLE;
+        // La misma persona volvió: se recupera el guardado normal de 15 minutos
+        if (currentQuestionId !== "age") saveSession();
     }
 }
 

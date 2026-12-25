@@ -111,6 +111,9 @@
     var btn = document.getElementById("hide-site-btn");
     if (!btn) return;
     btn.addEventListener("click", function () {
+      // No dejar en el equipo las respuestas del test ni el municipio detectado
+      try { window.localStorage.removeItem("refleja_session"); } catch (e) {}
+      try { window.sessionStorage.removeItem(GEO_CACHE_KEY); } catch (e) {}
       // Reemplaza la entrada del historial y abre un sitio neutral
       try { window.location.replace("https://www.google.com/"); }
       catch (e) { window.location.href = "https://www.google.com/"; }

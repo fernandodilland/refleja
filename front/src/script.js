@@ -1400,16 +1400,6 @@ if (headerLogo) {
     headerLogo.addEventListener("click", resetTest);
 }
 
-// --- EFECTO PARALLAX SUAVE EN EL FONDO ---
-window.addEventListener("scroll", () => {
-    // Si el disfraz está activo, no realizamos el cálculo de parallax
-    if (disguisedSite && !disguisedSite.classList.contains("is-hidden")) return;
-
-    window.requestAnimationFrame(() => {
-        document.body.style.setProperty("--scroll-y", `${window.pageYOffset}px`);
-    });
-});
-
 // --- INICIALIZACIÓN DE LA APLICACIÓN (CARGA DE JSON) ---
 async function initApp() {
     try {

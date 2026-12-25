@@ -47,6 +47,9 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
+    <!-- script.js los pide al arrancar: así bajan junto con él y no después -->
+    <link rel="preload" href="/formulario.json" as="fetch" crossorigin />
+    <link rel="preload" href="/municipios.json" as="fetch" crossorigin />
   </head>
   <body>
     <!-- Capa de fondo animada (Mesh Gradient Blobs) -->

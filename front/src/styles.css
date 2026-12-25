@@ -151,6 +151,13 @@ body {
   animation: float-blob-4 var(--blob-speed-4) infinite ease-in-out alternate;
 }
 
+/* Quien pidió menos movimiento en su equipo ve el fondo quieto (mismos colores). */
+@media (prefers-reduced-motion: reduce) {
+  .blob {
+    animation: none;
+  }
+}
+
 @keyframes float-blob-1 {
   0% {
     transform: translate(0, 0) scale(1);

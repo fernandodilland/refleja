@@ -1244,15 +1244,22 @@ function setDisguisedState(isDisguised) {
     if (isDisguised) {
         const theme = pickDisguiseTheme();
         renderDisguise(theme);
+        // La pestaña y el historial tampoco deben decir de qué es la página, y al
+        // recargar no se deben reabrir las respuestas (siguen en memoria por si vuelve).
+        document.title = theme.title;
+        try { history.replaceState(null, "", location.pathname); } catch (e) {}
+        clearSession();
+        // Los modales viven fuera de #main-content: el disfraz no los tapa.
+        ["violence-modal", "qr-call-modal"].forEach(id => {
+            const modal = document.getElementById(id);
+            if (modal) modal.classList.add("is-hidden");
+        });
+        document.body.classList.remove("no-scroll");
         // Ocultar test principal y barra flotante
         mainContent.classList.add("is-hidden");
         topIsland.classList.add("is-hidden");
         // Mostrar disfraz
         disguisedSite.classList.remove("is-hidden");
-        // Borrar las respuestas guardadas: si alguien recarga, no reaparece el resultado
-        clearSession();
-        // La pestaña no debe seguir diciendo "Violencia de Género"
-        document.title = theme.title;
         // Fondo del body a juego con el tema
         document.body.style.background = theme.bg;
         document.body.style.minHeight = "100vh";

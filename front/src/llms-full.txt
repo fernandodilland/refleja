@@ -2,11 +2,11 @@
 
 Refleja (https://refleja.org) es una herramienta ciudadana, gratuita, anónima y confidencial para reconocer señales de violencia de género y encontrar apoyo institucional en los 51 municipios de Nuevo León, México. Proyecto de LABNL (Laboratorio Cultural Ciudadano).
 
-Este documento está en texto plano/Markdown para facilitar su lectura por modelos de lenguaje. Última actualización de datos: 2026-07-09.
+Este documento está en texto plano/Markdown para facilitar su lectura por modelos de lenguaje. Las líneas de apoyo y el directorio se generan con los mismos datos que muestra el sitio.
 
 ## Qué es y qué NO es
 
-- Es un autoescaneo confidencial (cuestionario breve) para mujeres desde los 15 años.
+- Es un autoescaneo confidencial (cuestionario breve) para mujeres desde los 18 años.
 - Ayuda a identificar posibles señales de violencia psicológica, física, económica, patrimonial, sexual y de intimidación.
 - NO es un diagnóstico clínico, NO es una denuncia y NO sustituye la atención de un profesional.
 - Es una invitación a la autorreflexión y un puente hacia el directorio de apoyo.
@@ -28,15 +28,30 @@ Este documento está en texto plano/Markdown para facilitar su lectura por model
 
 ## Líneas de emergencia (todo México)
 
-- **Emergencias (Policía, Cruz Roja, Bomberos)** — 911: Disponible 24/7 en todo el país
-- **Red Nacional de Refugios para Mujeres** — 800 822 44 60: Atención confidencial 24/7. Refugios seguros en todo México
-- **Línea de la Vida - Apoyo Psicológico** — 800 911 2000: Orientación emocional gratuita, CONADIC
+- **Emergencias (Policía, Cruz Roja, Bomberos)** — Tel: 911
+  Disponible las 24 horas en todo el país. Llama si tu vida o tu integridad están en riesgo inmediato.
+- **Línea de Bienestar para las Mujeres · 079 opción 1** — Tel: 079
+  Marca 079 y elige la opción 1. Línea nacional gratuita y confidencial del Gobierno de México, disponible las 24 horas los 365 días: acompañamiento, asesoría legal y apoyo psicoemocional inmediato para mujeres, adolescentes y niñas, desde cualquier estado del país.
+  Enlace: https://www.gob.mx/sesnsp/articulos/conoce-el-079-opcion-1-linea-de-bienestar-para-las-mujeres
+- **Red Nacional de Refugios para Mujeres** — Tel: 800 822 44 60
+  Atención confidencial las 24 horas. Refugios seguros en todo México.
+- **Línea de la Vida · Apoyo Psicológico** — Tel: 800 911 2000
+  ¿Necesitas platicar con alguien? Orientación emocional gratuita las 24 horas (CONADIC).
 
 ## Líneas y recursos estatales (Nuevo León)
 
-- **Línea 070 (Informatel y Locatel)** — 070: Servicio gratuito de orientación, asesoría psicológica y jurídica, disponible las 24 horas, los 365 días del año en todo el estado de Nuevo León.
-- **Secretaría de las Mujeres de Nuevo León** — 81 2020 9773: Oficina principal de atención. Dirección: Eugenio Garza Sada Sur 2145, Piso 6, Col. Roma, Monterrey, N.L.
-- **Denuncia Virtual (Fiscalía General de Justicia de NL)**: Plataforma oficial para realizar denuncias a través de videollamada con un Agente del Ministerio Público de la Fiscalía. (https://denuncia.fiscalia-nl.gob.mx:8443/)
+- **Línea 070 · Atención Ciudadana Nuevo León** — Tel: 070
+  Orientación y asesoría psicológica y jurídica, gratuita, las 24 horas los 365 días del año en todo el estado.
+- **Centro de Justicia para las Mujeres del Estado de Nuevo León (CEJUM)** — Tel: 81 2020 4880 · Dirección: Calle Alejandro de Humboldt #800, Col. Mirador, Monterrey, N.L.
+  Horario: lunes a viernes de 9:00 a 18:00. Emergencias: abierto las 24 horas los 365 días del año. Servicios: consejería, gestión social, atención psicológica, orientación legal, empoderamiento económico, atención lúdica, protección, seguridad y atención médica.
+  Enlace: https://fiscalia-nl.gob.mx/ServiciosAV
+- **Procuraduría de la Defensa de los Derechos de las Mujeres** — Tel: 81 2033 0140 · 81 2033 0150 · WhatsApp: 8113004875 · Email: procuraduriadelasmujeres@nuevoleon.gob.mx · Dirección: Calle Washington #539 Oriente, Centro de Monterrey, N.L., C.P. 64000, Edificio Elizondo Garza, planta baja
+  Servicios: tratamiento psicológico, asesoría, representación legal y acompañamiento.
+- **Instituto Estatal de las Mujeres** — Tel: 81 2020 9773 · Ext. 53621 y 53648 · Email: instituto.mujeres@nuevoleon.gob.mx · Dirección: Edificio Elizondo Páez, calle 5 de Mayo #525 Ote., Centro de Monterrey, N.L.
+  Horario: lunes a viernes de 8:00 a 17:00. Servicios: grupos de reflexión, escuela para mujeres, puntos de resguardo, empoderamiento económico, vinculación comunitaria, capacitación, centros de mecanismos alternativos para la solución de controversias, orientación y gestiones para canalización a las instancias competentes.
+- **Denuncia Virtual · Fiscalía General de Justicia de Nuevo León**
+  Plataforma oficial para realizar denuncias por videollamada con un Agente del Ministerio Público.
+  Enlace: https://denuncia.fiscalia-nl.gob.mx:8443/
 
 ## Directorio de apoyo por municipio
 
@@ -56,8 +71,8 @@ Sin institución municipal registrada aún. Usa las líneas estatales y nacional
 
 ### Allende (https://refleja.org/allende)
 
-- **Coordinación del Instituto Municipal de las Mujeres (DIF)** — Tel: 826 268 2885 · Dirección: Calle Juárez #200, Col. Centro, Allende, N.L., C.P. 67350
-  Orientación, asesoría psicológica y canalización de casos de violencia de género.
+- **Instituto de la Mujer de Allende** — Tel: 826 268 2885 · Email: dif@allende.gob.mx · Dirección: Calle Juárez #200, Centro, Allende, N.L.
+  Horario: lunes a viernes de 8:00 a 16:00 (24 horas para denuncias). Servicios: asesoría jurídica, atención psicológica, refugio para menores y refugio para mujeres en coordinación con la Fiscalía.
 
 ### Anáhuac (https://refleja.org/anahuac)
 
@@ -65,84 +80,127 @@ Sin institución municipal registrada aún. Usa las líneas estatales y nacional
 
 ### Apodaca (https://refleja.org/apodaca)
 
-- **Secretaría de las Mujeres de Apodaca** — Tel: 81 3424 3844 · 81 3424 3845 · WhatsApp: 8180272776 · Dirección: Edificio Mujeres Plenas, Antiguo Camino a Agua Fría esq. con Arco Vial, Col. Nova, Apodaca, N.L.
-  Atención especializada, asesoría jurídica, psicológica y apoyo integral para mujeres en Apodaca.
-  Enlace: https://www.facebook.com/secretariadelasmujeresa/?locale=es_LA
+- **Secretaría de las Mujeres de Apodaca** — Tel: 81 3424 5086 · Emergencia jurídica: 81 1544 4473 · Urgencia psicológica: 81 1130 6293 · WhatsApp: 8180272776 · Dirección: Oficina Central Mujeres Plenas: Av. La Joyita s/n, Col. Centro de Apodaca, N.L.
+  Horario general: lunes a viernes de 8:00 a 17:00. Servicios: asesoría jurídica, atención psicológica, orientación social, gestión y canalización institucional, refugio de resguardo temporal, pláticas, capacitaciones y talleres de prevención de la violencia de género, con acompañamiento según proceda.
+- **Zona Norte Mujeres Libres** — Tel: 81 3231 7328 · 81 3231 7329 · Dirección: Calle Noruega #505, Col. Nuevo Amanecer 2° Sector, Apodaca, N.L.
+  Sede de la Secretaría de las Mujeres de Apodaca en la zona norte.
+- **Zona Norte Cielo Nuevo** — Tel: 81 1798 6500 · Dirección: Avenida Gasoducto s/n, Col. Renaceres, Apodaca, N.L.
+  Sede de la Secretaría de las Mujeres de Apodaca en la zona norte.
+- **Zona Sur Casa Rosa** — Tel: 81 8386 3838 · Dirección: Avenida Río Pilón s/n, Col. Pueblo Nuevo, Apodaca, N.L.
+  Sede de la Secretaría de las Mujeres de Apodaca en la zona sur.
+- **Oficina Mujeres Fuertes** — Tel: 81 3673 4268 · Dirección: Calle Garza García #501, cruce con Melchor Ocampo, Centro de Apodaca, N.L.
+  Sede de la Secretaría de las Mujeres de Apodaca.
+- **Centro de Masculinidades Positivas** — Tel: 81 3955 8200 · Dirección: Multicomercial Apodaca Local 309, Carretera Mezquital-Santa Rosa, Col. Prados de Santa Rosa, Apodaca, N.L.
+  Trabajo con hombres para la prevención de la violencia de género.
+- **Centro Libre para las Mujeres Apodaca** — Tel: 81 1599 0137 · Dirección: Av. Gaspar Castaño 101, Col. Lomas del Pedregal, Plaza Bella Huinalá Local LB017, Apodaca, N.L., C.P. 66648
+  Horario: lunes a viernes de 9:00 a 17:00. Servicios gratuitos de asesoría legal, psicológica, orientación, gestión y acompañamiento en la interposición de denuncias y solicitudes de órdenes de protección. Atención integral de las violencias contra las mujeres.
 
 ### Aramberri (https://refleja.org/aramberri)
 
-Sin institución municipal registrada aún. Usa las líneas estatales y nacionales de apoyo listadas arriba.
+- **Defensoría Municipal de Aramberri (DIF)** — Tel: 826 213 2000 · Dirección: Calle Hidalgo s/n, Col. Centro, Aramberri, N.L.
+  Servicios: atención psicológica, asesoría jurídica y orientación médica, con acompañamiento legal para víctimas de violencia.
 
 ### Bustamante (https://refleja.org/bustamante)
 
-Sin institución municipal registrada aún. Usa las líneas estatales y nacionales de apoyo listadas arriba.
+- **Defensoría Municipal de Bustamante** — Tel: 829 246 0020 · Dirección: Ignacio Santos #100, Zona Centro, Bustamante, N.L.
+  Servicios: asesoría y asistencia jurídica, tratamiento psicológico especializado y refugios para víctimas de violencia.
 
 ### Cadereyta Jiménez (https://refleja.org/cadereyta-jimenez)
 
-- **Instituto de la Mujer Jimenense** — Tel: 82 8284 2110 · Atención 24/7: 82 8269 1900 / 82 8284 2111 · Dirección: Calle Campesina s/n, Colonia Jerónimo Treviño, Cadereyta Jiménez, N.L.
-  Atención, asesoría psicológica, legal y acompañamiento a mujeres de la localidad.
+- **Instituto de la Mujer de Cadereyta Jiménez** — Tel: 828 284 2110 · Atención 24/7: 828 269 1900 · Email: datos.imm.cadereyta@gmail.com · Dirección: Calle Campesina s/n, Col. Jerónimo Treviño (atrás de la Estación de Bomberos), Cadereyta Jiménez, N.L., C.P. 67484
+  Horario: lunes a viernes de 8:00 a 16:00. Servicios: asesoría jurídica, atención psicológica especializada y gratuita, atención integral a mujeres en situación de violencia, canalización y acompañamiento. Cuenta con Casa de Emergencia: espacio temporal y seguro de atención inmediata e interdisciplinaria.
+- **Centro Libre para las Mujeres Cadereyta** — Tel: 811 589 1476 · Dirección: Calle Campesina s/n, entre Candelario Ríos y Vicente Guerrero, Col. Jerónimo Treviño, Cadereyta Jiménez, N.L., C.P. 67483
+  Horario: lunes a viernes de 8:00 a 16:00. Servicios gratuitos de asesoría legal, psicológica, orientación, gestión y acompañamiento en la interposición de denuncias y solicitudes de órdenes de protección. Atención integral de las violencias contra las mujeres.
+- **Centro Violeta Cadereyta** — Tel: 811 588 7542 · Dirección: Calle Campesina s/n, Col. Jerónimo Treviño (atrás de bomberos), Cadereyta Jiménez, N.L.
+  Horario: lunes a viernes de 8:00 a 16:00. Apoyo psicológico, asesoría legal y gestoría o trabajo social.
 
 ### El Carmen (https://refleja.org/el-carmen)
 
-- **Instituto Municipal de la Mujer de El Carmen** — Tel: 81 8236 0042 · Atención 24/7: 81 2350 2560 · Dirección: Calle Víctor Hugo s/n, Centro, El Carmen, N.L.
-  Orientación jurídica, psicológica y canalización especializada.
+- **Instituto Municipal de las Mujeres de El Carmen** — Tel: 81 8236 0042 · Ext. 2019 · Dirección: Calle Víctor Hugo s/n, entre Francisco I. Madero y 5 de Mayo, Col. Centro, El Carmen, N.L., C.P. 66550
+  Horario: lunes a viernes de 9:00 a 17:00. Servicios: atención psicológica; asesoría y acompañamiento legal en materia familiar y de violencia de género; orientación y gestión de trabajo social; talleres de empoderamiento económico y social; pláticas y talleres preventivos; orientación vocacional; procesos de mediación; canalización a bolsas de trabajo e instituciones de salud mental especializada.
+- **Centro Libre para las Mujeres El Carmen** — Tel: 811 588 9731 · Dirección: Calle Víctor Hugo s/n, entre Francisco I. Madero, Col. Centro, El Carmen, N.L., C.P. 66550
+  Horario: lunes a viernes de 9:00 a 16:00. Servicios gratuitos de asesoría legal, psicológica, orientación, gestión y acompañamiento en la interposición de denuncias y solicitudes de órdenes de protección. Atención integral de las violencias contra las mujeres.
 
 ### Cerralvo (https://refleja.org/cerralvo)
 
-- **Coordinación del Instituto de la Mujer de Cerralvo** — Tel: 892 975 0161 · Dirección: Ayuntamiento de Cerralvo (Palacio Municipal), N.L.
-  Apoyo municipal y canalización. Solicita comunicar con la Coordinación del Instituto de la Mujer al llamar al Palacio Municipal.
+- **DIF Municipal de Cerralvo** — Tel: 892 975 0184 · Dirección: Calle Padre Mier #512, Col. Centro, Cerralvo, N.L.
+  Horario: lunes a viernes de 9:00 a 17:00. Servicios: atención médica, asesoría y asistencia jurídica, atención psicológica especializada, orientación y canalización de víctimas de violencia, apoyo y gestión para el acceso a refugios y servicios de protección. Requisitos: presentar identificación oficial.
 
 ### Ciénega de Flores (https://refleja.org/cienega-de-flores)
 
-- **Instituto Municipal de las Mujeres Ciénega de Flores** — Tel: 825 238 5850 · Email: institutodelamujer@cienegadeflores.gob.mx · Dirección: Av. Independencia 120, Centro de Ciénega de Flores, N.L., C.P. 65550
-  Orientación integral y asesoría jurídica local.
+- **Instituto Municipal de las Mujeres de Ciénega de Flores** — Tel: 825 238 5850 · Dirección: Av. Independencia 120, Centro de Ciénega de Flores, N.L., C.P. 65550
+  Horario: lunes a viernes de 9:00 a 17:00. Servicios: orientación, asesoría y representación jurídica; canalización de menores a SIPINNA; atención inicial y valoración de víctimas de violencia; traslado e ingreso a refugios.
+- **Defensoría Municipal SIPINNA** — Tel: 813 539 8632 · Dirección: Calle Francisco J. Gutiérrez #620, Col. Ampliación Conchita Velasco, Ciénega de Flores, N.L.
+  Atención las 24 horas. Servicios: atención de quejas o denuncias donde se presume la vulneración de derechos de niñas, niños y adolescentes.
+  Enlace: https://cienega.digital/
 
 ### China (https://refleja.org/china)
 
-Sin institución municipal registrada aún. Usa las líneas estatales y nacionales de apoyo listadas arriba.
+- **Instituto Municipal de la Mujer de China** — Tel: 823 110 3652 · Dirección: Calle Francisco I. Madero s/n, esquina con Abasolo, Col. Centro, China, N.L.
+  Horario: lunes a viernes de 8:00 a 15:00. Servicios: atención médica, asesoría y asistencia jurídica, tratamiento psicológico especializado y gratuito. Cuenta con un refugio del área de SIPINNA.
+- **Centro Libre para las Mujeres China** — Dirección: Calle Francisco I. Madero s/n, esquina con Abasolo, China, N.L., C.P. 67050
+  Horario: lunes a viernes de 9:00 a 15:00. Servicios gratuitos de asesoría legal, psicológica, orientación, gestión y acompañamiento en la interposición de denuncias y solicitudes de órdenes de protección. Atención integral de las violencias contra las mujeres.
 
 ### Doctor Arroyo (https://refleja.org/doctor-arroyo)
 
-- **Unidad de Atención a la Violencia Familiar** — Tel: 488 888 0143 · Dirección: Padre Severiano Martínez S/N, Col. Centro, C.P. 67901, Doctor Arroyo, N.L.
-  Servicio local de orientación y contención psicológica.
+- **Centro Libre para las Mujeres Doctor Arroyo** — Tel: 811 590 0766 · Dirección: Calle Padre Severiano Martínez 22, entre Bravo y Mina, Col. Centro, Doctor Arroyo, N.L., C.P. 67901
+  Horario: lunes a viernes de 8:00 a 16:00. Servicios gratuitos de asesoría legal, psicológica, orientación, gestión y acompañamiento en la interposición de denuncias y solicitudes de órdenes de protección. Atención integral de las violencias contra las mujeres.
 
 ### Doctor Coss (https://refleja.org/doctor-coss)
 
-Sin institución municipal registrada aún. Usa las líneas estatales y nacionales de apoyo listadas arriba.
+- **Defensoría Municipal de SIPINNA** — Tel: 823 107 6027 · Dirección: Calle Zaragoza esquina con Francisco Gutiérrez, Col. Centro, Doctor Coss, N.L.
+  Servicios: asesoría, consulta psicológica y trabajo social.
 
 ### Doctor González (https://refleja.org/doctor-gonzalez)
 
-Sin institución municipal registrada aún. Usa las líneas estatales y nacionales de apoyo listadas arriba.
+- **Instituto de Protección a la Mujer** — Tel: 812 907 1372 · Email: institutodelamujer2024.2027@gmail.com · Dirección: Calle Matamoros esquina con República, Zona Centro, Doctor González, N.L.
+  Horario: lunes a viernes de 8:00 a 16:00. Servicios: atención psicológica, asesoría jurídica, trabajo social, prevención de la violencia contra las mujeres, promoción de la igualdad de género, gestión y vinculación institucional.
 
 ### Galeana (https://refleja.org/galeana)
 
-- **Atención Municipal a la Mujer (Galeana)** — Tel: 81 2020 4100 · Dirección: Calle Cuauhtémoc S/N, Centro, Galeana, N.L., C.P. 67850
-  Atención, asesoría y canalización para mujeres en situación de vulnerabilidad.
+- **Instituto Municipal de la Mujer de Galeana** — Tel: 826 126 8966 · Dirección: Constitución #57, Col. Centro, Galeana, N.L. (edificio rosa del Instituto Municipal de la Mujer)
+  Horario: lunes a viernes de 9:00 a 15:00. Enlace de Seguridad Pública Municipal. Servicios: atención y orientación a mujeres en situación de vulnerabilidad, acompañamiento institucional y canalización interinstitucional.
+- **Centro Libre para las Mujeres Galeana** — Tel: 811 589 4506 · Dirección: Constitución #52, Col. Centro, Galeana, N.L. (planta alta del edificio rosa del Instituto Municipal de la Mujer)
+  Horario: 9:00 a 15:00. Servicios: diagnóstico social, vinculación, canalización, acompañamiento y gestión de recursos; asesoría legal, acompañamiento y representación jurídica, órdenes de protección y divorcio incausado; intervención en crisis, terapia individual y acompañamiento psicológico.
 
 ### García (https://refleja.org/garcia)
 
-- **Coordinación para Atender la Violencia Familiar y de Género (CAVIFG)** — Tel: 81 8283 1970 · Dirección: Camino a la Estación S/N, Colonia Fray Juan Antonio de Sobrevilla, García, N.L.
-  Atención y contención especializada para casos de violencia familiar y de género.
+- **Secretaría de Atención a la Mujer de García** — Tel: 81 8283 4831 · Dirección: Cristo Rey s/n, Col. Riberas de Capellanía, García, N.L.
+  Servicios: asesoría jurídica, atención psicológica, gestión social, canalización interinstitucional, órdenes de protección preventiva y emergente, divorcio incausado, divorcio con medidas de protección, juicio oral de alimentos, actos prejudiciales de separación y círculo de mujeres 'Voces que sanan'.
+- **Línea Guardia Aurora** — Tel: 812 442 4402 · WhatsApp: 8124424402
+  Atención inmediata para mujeres: orientación y acompañamiento ante violencia familiar o de género, crisis emocional, asesoría legal, información sobre programas institucionales y situaciones de riesgo o vulnerabilidad social.
+- **Dirección de Prevención a la Violencia de Género** — Tel: 81 8283 1970 · Dirección: Camino a la Estación s/n, Col. Fray Juan Antonio de Sobrevilla, García, N.L.
+  Servicios: atención psicológica, gestión social, canalización interinstitucional, pláticas de prevención de violencias y programa de emprendimiento.
+- **Centro Violeta García** — Tel: 811 599 6132 · Dirección: Av. Lagos s/n, entre Praderas y Laderas, Col. Paraje San José, García, N.L.
+  Horario: lunes a viernes de 8:00 a 17:00. Apoyo psicológico, asesoría legal y gestoría o trabajo social.
+- **Centro Libre para las Mujeres García** — Tel: 811 599 0123 · Dirección: Calle Camino a la Estación s/n, cruce con Fray Francisco de Soto, Col. Sobrevilla, García, N.L., C.P. 66000
+  Horario: lunes a viernes de 8:00 a 17:00. Servicios gratuitos de asesoría legal, psicológica, orientación, gestión y acompañamiento en la interposición de denuncias y solicitudes de órdenes de protección. Atención integral de las violencias contra las mujeres.
 
 ### San Pedro Garza García (https://refleja.org/san-pedro-garza-garcia)
 
-- **Coordinación de las Mujeres (San Pedro)** — Tel: 81 1052 4236 · Dirección: Francisco Villa #133, Col. Jesús M. Garza, San Pedro Garza García, N.L.
-  Asesoría psicológica y jurídica de manera confidencial y gratuita.
-- **Puerta Violeta San Pedro (Atención 24/7)** — Tel: 81 8242 5022 · 81 8242 5023 al 24
-  Unidad de auxilio y atención inmediata disponible las 24 horas del día.
+- **Centro Integral de Atención a la Mujer** — Tel: 81 8242 5022 · 81 8242 5023 · Dirección: Degollado #610, Zona Mirasierra, San Pedro Garza García, N.L.
+  Atención las 24 horas. Servicios: atención psicológica, asesoría legal, gestoría social y enlace a resguardos.
 
 ### General Bravo (https://refleja.org/general-bravo)
 
-Sin institución municipal registrada aún. Usa las líneas estatales y nacionales de apoyo listadas arriba.
+- **Instituto de la Mujer de General Bravo** — Tel: 823 234 0204 · Dirección: Calle 5 de Mayo #149, Col. Centro, General Bravo, N.L. (a un costado del Palacio Municipal)
+  Atención las 24 horas. Servicios: apoyo, orientación y acompañamiento a todas las mujeres, asesoría en todos los tipos de violencia, atención anónima y confidencial, refugio para víctimas y acompañamiento al CEJUM en Monterrey para atención médica y psicológica.
 
 ### General Escobedo (https://refleja.org/general-escobedo)
 
-- **Secretaría de las Mujeres de Escobedo** — Tel: 81 8286 9432 · 81 1306 4773 · WhatsApp: 8134571093 · Email: sriadelamujer@gmail.com · Dirección: Calle Cto. de la Luz, Monte Real INFONAVIT, C.P. 66056, General Escobedo, N.L.
-  Atención psicológica y jurídica integral. Chat de asistencia inmediata por WhatsApp: 'MIA, mi amiga'.
+- **Secretaría de las Mujeres de Escobedo** — Tel: 81 8286 9432 · 81 1306 4774 · Dirección: Calle Circuito de la Luz #202, Col. Infonavit Monterreal, General Escobedo, N.L.
+  Horario: lunes a sábado de 8:00 a 18:00. Servicios: atención y orientación integral a mujeres, canalización a servicios especializados, gestión de apoyos institucionales, programas de prevención y atención de la violencia, talleres de fortalecimiento y vinculación con otras dependencias.
+- **Puerta Violeta Escobedo** — Tel: 811 357 1331 · Dirección: Pablo A. de la Garza, Col. Infonavit Monterreal, General Escobedo, N.L., C.P. 66056
+  Horario: lunes a viernes de 8:00 a 19:00. Servicios: atención psicológica, asesoría jurídica, trabajo social, atención integral a mujeres en situación de violencia y canalización institucional.
+- **Centro Libre para las Mujeres Escobedo** — Tel: 811 599 0127 · Dirección: Avenida Revolución esquina con Calle Artículo 123, Col. Campeche, General Escobedo, N.L., C.P. 66086
+  Horario: lunes a viernes de 8:00 a 16:00. Servicios: atención psicológica, asesoría jurídica, trabajo social, orientación integral, canalización y acompañamiento a servicios especializados y talleres para el fortalecimiento económico de las mujeres.
+- **Centro Violeta Escobedo** — Tel: 811 588 9014 · Dirección: Circuito de la Luz, Col. Infonavit Monterreal, General Escobedo, N.L., C.P. 66056
+  Horario: lunes a viernes de 8:00 a 17:00. Servicios: atención psicológica, asesoría jurídica, trabajo social y actividades de fortalecimiento comunitario.
 
 ### General Terán (https://refleja.org/general-teran)
 
-Sin institución municipal registrada aún. Usa las líneas estatales y nacionales de apoyo listadas arriba.
+- **Instituto de la Mujer de General Terán** — Tel: 826 267 0326 · Dirección: Calle Hidalgo esquina con Mariano Escobedo, Col. Centro, General Terán, N.L., C.P. 67400 (segundo piso del DIF Municipal)
+  Horario: lunes a viernes de 8:00 a 15:00. Servicios: acompañamiento psicológico, orientación legal, talleres y capacitaciones.
 
 ### General Treviño (https://refleja.org/general-trevino)
 
@@ -150,18 +208,28 @@ Sin institución municipal registrada aún. Usa las líneas estatales y nacional
 
 ### General Zaragoza (https://refleja.org/general-zaragoza)
 
-Sin institución municipal registrada aún. Usa las líneas estatales y nacionales de apoyo listadas arriba.
+- **Instituto de la Mujer de General Zaragoza** — Tel: 826 129 4067 · 826 213 3099 · Dirección: Calle 5 de Mayo #33, Col. Centro, General Zaragoza, N.L., C.P. 67960
+  Instancia municipal de atención a mujeres: orientación, asesoría y canalización.
 
 ### General Zuazua (https://refleja.org/general-zuazua)
 
-- **Instituto Municipal de las Mujeres Zuazua** — Tel: 825 247 0318 · 825 247 1206 (Ext. 124) · WhatsApp: 8121042696 · Dirección: Juárez #111, Col. Centro, General Zuazua, N.L.
-  Asesoría, contención psicológica y acompañamiento legal. Línea 24/7 habilitada.
+- **Defensoría del DIF Municipal, sede Real de Palmas** — Tel: 813 990 8729 · Dirección: Av. Real de Palmas #377, lote 43, Col. Real de Palmas, General Zuazua, N.L.
+  Horario: lunes a viernes de 8:00 a 17:00; atención telefónica las 24 horas. Servicios: asesoría legal en materia familiar y penal.
+- **Defensoría del DIF Municipal, sede Del Lago** — Tel: 813 990 8729 · Dirección: Avenida Del Lago s/n, Col. Valle Santa Elena, General Zuazua, N.L.
+  Horario: lunes a viernes de 8:00 a 17:00; atención telefónica las 24 horas. Servicios: asesoría legal en materia familiar y penal.
+- **Centro Libre para las Mujeres Zuazua** — Tel: 811 588 7659 · Dirección: Av. Real de Palmas 378, lote 43, Col. Real de Palmas, General Zuazua, N.L., C.P. 65760
+  Horario: lunes a viernes de 8:00 a 17:00. Servicios gratuitos de asesoría legal, psicológica, orientación, gestión y acompañamiento en la interposición de denuncias y solicitudes de órdenes de protección. Atención integral de las violencias contra las mujeres.
 
 ### Guadalupe (https://refleja.org/guadalupe)
 
-- **Centro Violeta / Secretaría de Igualdad Sustantiva de Guadalupe** — Tel: 81 8007 6255 · Línea Amiga: 81 4444 0000 · Dirección: Sierra de la Iguana s/n, Fracc. Cerro de la Silla, Guadalupe, N.L.
-  Espacio de atención integral y multidisciplinario para mujeres en situación de violencia.
-  Enlace: https://nl.gob.mx/es/boletines/inauguran-centro-violeta-en-guadalupe
+- **UNIPREVI · Unidad de Prevención y Atención de la Violencia Familiar y de Género** — Tel: 812 133 2007 · Dirección: Calle Plutarco Elías Calles #2839, Col. Ignacio Zaragoza, Guadalupe, N.L.
+  Horario: lunes a viernes de 8:00 a 16:00. Servicios: atención psicológica, atención jurídica, trabajo social y denuncia virtual.
+- **Centro Violeta Guadalupe · Hospital Materno Infantil** — Tel: 811 588 7826 · Dirección: Avenida San Rafael #450, Col. San Rafael, Guadalupe, N.L., C.P. 67140
+  Atención las 24 horas. Apoyo psicológico, asesoría legal y gestoría o trabajo social.
+- **Centro Violeta Guadalupe** — Tel: 811 588 8008 · Dirección: Calle Lagos de Moreno 274, Tierra Propia 2° Sector, Guadalupe, N.L., C.P. 67190
+  Horario: lunes a viernes de 8:00 a 17:00. Apoyo psicológico, asesoría legal y gestoría o trabajo social.
+- **Centro Libre para las Mujeres Guadalupe** — Tel: 811 588 7677 · Dirección: Calle Río Papaloapan s/n, cruce con Río Trinidad, Col. Dos Ríos, Guadalupe, N.L., C.P. 67196
+  Horario: lunes a viernes de 8:00 a 17:00. Servicios gratuitos de asesoría legal, psicológica, orientación, gestión y acompañamiento en la interposición de denuncias y solicitudes de órdenes de protección. Atención integral de las violencias contra las mujeres.
 
 ### Los Herreras (https://refleja.org/los-herreras)
 
@@ -177,25 +245,34 @@ Sin institución municipal registrada aún. Usa las líneas estatales y nacional
 
 ### Iturbide (https://refleja.org/iturbide)
 
-Sin institución municipal registrada aún. Usa las líneas estatales y nacionales de apoyo listadas arriba.
+- **Instituto de la Mujer Municipal de Iturbide** — Tel: 818 189 2581 · Dirección: Calle Aldama s/n, Col. Centro, Iturbide, N.L.
+  Horario: lunes a viernes de 9:00 a 17:00. Servicios: orientación, asesoría y canalización para atención médica, jurídica y tratamiento psicológico.
 
 ### Juárez (https://refleja.org/juarez)
 
-- **Instituto Municipal de la Mujer en Juárez** — Tel: 81 3061 0907 · Dirección: Avenida Vistas de la Primavera número 198, Colonia Vistas del Río, Juárez, N.L., C.P. 67267
-  Orientación, asesoría psicológica y jurídica confidencial.
+- **Centro Violeta Juárez** — Tel: 811 474 3281 · Dirección: Av. Vistas de la Primavera #168, cruce Av. Vistas de Cinchos, Col. Vistas del Río, Juárez, N.L.
+  Horario: lunes a viernes de 8:00 a 17:00. Apoyo psicológico, asesoría legal y gestoría o trabajo social.
+- **Centro Libre para las Mujeres Juárez** — Tel: 811 599 4041 · Dirección: Calle Piedras Negras 141, Col. Coahuila, Juárez, N.L., C.P. 67257
+  Horario: lunes a viernes de 8:00 a 17:00. Servicios gratuitos de asesoría legal, psicológica, orientación, gestión y acompañamiento en la interposición de denuncias y solicitudes de órdenes de protección. Atención integral de las violencias contra las mujeres.
 
 ### Lampazos de Naranjo (https://refleja.org/lampazos-de-naranjo)
 
-Sin institución municipal registrada aún. Usa las líneas estatales y nacionales de apoyo listadas arriba.
+- **Instituto Municipal de la Mujer de Lampazos** — Tel: 873 738 0030 · Ext. 101 · Dirección: Calle Hidalgo #234, Zona Centro, Lampazos de Naranjo, N.L.
+  Horario: lunes a viernes de 9:00 a 17:00. Servicios: asesoría legal, atención psicológica y trabajo social.
 
 ### Linares (https://refleja.org/linares)
 
-- **Instancia Municipal de la Mujer** — Tel: 821 118 1266 · Dirección: Juárez #108 Poniente, Piso 3 (Torre Administrativa), Zona Centro, Linares, N.L.
-  Atención psicológica, acompañamiento y orientación jurídica para mujeres del municipio.
+- **Instancia Municipal de las Mujeres de Linares** — Tel: 821 121 9997 · Email: inmujeres.linares2427@hotmail.com · Dirección: Benito Juárez, tercer piso, Col. Centro, Linares, N.L., C.P. 67700
+  Horario: lunes a viernes de 9:00 a 15:00. Servicios: atención psicológica; asesoría jurídica en materia familiar, civil y penal relacionada con violencia contra las mujeres; acompañamiento y canalización ante autoridades competentes; orientación sobre medidas de protección y derechos de las mujeres.
+- **Centro Libre para las Mujeres Linares** — Tel: 811 590 1385 · Dirección: Calle Miguel Hidalgo 701 Norte, esquina con Independencia, Col. Centro, Linares, N.L., C.P. 67700
+  Horario: lunes a viernes de 9:00 a 17:00. Servicios gratuitos de asesoría legal, psicológica, orientación, gestión y acompañamiento en la interposición de denuncias y solicitudes de órdenes de protección. Atención integral de las violencias contra las mujeres.
 
 ### Marín (https://refleja.org/marin)
 
-Sin institución municipal registrada aún. Usa las líneas estatales y nacionales de apoyo listadas arriba.
+- **Instituto de las Mujeres de Marín** — Tel: 825 248 0024 · Dirección: Jerónimo Treviño #110, Col. Centro, Marín, N.L.
+  Horario: lunes a viernes de 8:00 a 17:00. Servicios: atención psicológica y asesoría jurídica, en coordinación con el Gobierno del Estado de Nuevo León.
+- **Centro Libre para las Mujeres Marín** — Dirección: Calle José María Morelos y Pavón #517-519, entre Puebla y Leandro de la Garza, Marín, N.L., C.P. 66700
+  Horario: lunes a viernes de 8:00 a 17:00. Servicios gratuitos de asesoría legal, psicológica, orientación, gestión y acompañamiento en la interposición de denuncias y solicitudes de órdenes de protección. Atención integral de las violencias contra las mujeres.
 
 ### Melchor Ocampo (https://refleja.org/melchor-ocampo)
 
@@ -203,25 +280,37 @@ Sin institución municipal registrada aún. Usa las líneas estatales y nacional
 
 ### Mier y Noriega (https://refleja.org/mier-y-noriega)
 
-Sin institución municipal registrada aún. Usa las líneas estatales y nacionales de apoyo listadas arriba.
+- **Instituto Municipal de la Mujer de Mier y Noriega** — Tel: 811 011 0206 · 826 106 0755 · Dirección: Calle Vicente Suárez s/n, esquina con Zaragoza, Zona Centro, Mier y Noriega, N.L.
+  Horario: lunes a viernes de 8:00 a 16:00. Servicios: orientación inicial y canalización al Centro Libre.
+- **Centro Libre para las Mujeres, sede Doctor Arroyo** — Tel: 811 590 0766 · Dirección: Calle Padre Severiano Martínez s/n, entre Bravo y Mina, Col. Centro, Doctor Arroyo, N.L.
+  Horario: lunes a viernes de 8:00 a 16:00. Servicios: atención psicológica, acompañamiento, asesoría y orientación legal, representación jurídica (divorcio, pensión alimenticia, órdenes de protección) y gestoría social.
 
 ### Mina (https://refleja.org/mina)
 
-Sin institución municipal registrada aún. Usa las líneas estatales y nacionales de apoyo listadas arriba.
+- **Centro Comunitario de la Mujer de Mina** — Tel: 829 288 0251 · Dirección: Miguel Hidalgo s/n, Centro de Mina, N.L., C.P. 65100
+  Horario: lunes a viernes de 9:00 a 17:00; 24 horas para emergencias. Servicios: atención a emergencias, asesoría legal, psicología y servicio social.
 
 ### Montemorelos (https://refleja.org/montemorelos)
 
-- **Dirección del Instituto de la Mujer de Montemorelos** — Tel: 826 263 4050 · Dirección: Palacio Municipal (Zaragoza e Hidalgo S/N, Centro Histórico), Montemorelos, N.L., C.P. 67500
-  Atención integral, orientación jurídica y canalización especializada.
+- **Instituto Municipal de las Mujeres de Montemorelos** — Tel: 826 115 4922 · Email: institutodelamujer2427@gmail.com · Dirección: Calle Parás s/n, entre Simón Bolívar y Cuauhtémoc, Col. Centro, Montemorelos, N.L.
+  Servicios: atención psicológica, asesoría y representación jurídica. Cuenta con especialistas en derecho penal y familiar para orientar y representar a víctimas de violencia.
 
 ### Monterrey (https://refleja.org/monterrey)
 
-- **Instituto de las Mujeres Regias** — Tel: 81 2090 2828 · Dirección: Av. Céntrika #110, Col. Céntrika, Monterrey, N.L.
-  Asesoría psicológica, jurídica y de trabajo social.
-- **UAVVI Sede Alamey (Policía de Monterrey)** — Tel: 81 5102 8010 · Dirección: Avenida Los Ángeles s/n, esquina con la calle Arista, Col. Del Norte, C.P. 64500, Monterrey, N.L.
-  Unidad de Atención a Víctimas de Violencia Intrafamiliar.
-- **UAVVI Sede Norte - San Bernabé (Policía de Monterrey)** — Tel: 81 5102 6980 · Dirección: Calle Ixtlixóchitl s/n, en su cruce con la calle Nezahualcóyotl, Provileón San Bernabé, C.P. 64217, Monterrey, N.L.
-  Unidad de Atención a Víctimas de Violencia Intrafamiliar.
+- **Instituto Municipal de las Mujeres Regias** — Tel: 81 2090 2828 · WhatsApp: 8117302908 · Dirección: Delicias 1646, Mitras Centro, Monterrey, N.L., C.P. 64460
+  Horario: lunes a viernes de 9:00 a 17:00. Servicios gratuitos: orientación jurídica, trabajo social y atención psicológica.
+- **UAVVI Alamey · Unidad de Atención a Víctimas de Violencia Familiar y de Género** — Tel: 81 5102 8010 · Dirección: Av. Los Ángeles s/n, esquina con Arista, Col. Del Norte, Monterrey, N.L.
+  Horario: lunes a viernes de 8:00 a 17:00. Servicios: asesoría legal, atención de trabajo social, terapia psicológica y casa de emergencia de hasta 72 horas.
+- **UAVVI San Bernabé · Unidad de Atención a Víctimas de Violencia Familiar y de Género** — Tel: 81 5102 6980 · Dirección: Ixtlixóchitl s/n, San Bernabé I, Monterrey, N.L., C.P. 64217
+  Horario: lunes a viernes de 8:00 a 17:00. Servicios: asesoría legal, atención de trabajo social, terapia psicológica y casa de emergencia de hasta 72 horas.
+- **Centro Violeta · Macro Centro Comunitario San Bernabé** — Tel: 811 588 7798 · Dirección: Calle Apolo s/n, Col. San Bernabé, Monterrey, N.L.
+  Horario: lunes a viernes de 8:00 a 17:00. Apoyo psicológico, asesoría legal y gestoría o trabajo social.
+- **Centro Violeta · Edificio Estatal Zaragoza** — Tel: 81 8372 9066 · WhatsApp: 8112733298 · Dirección: Zaragoza #555 Norte, Col. Centro, Monterrey, N.L.
+  Horario: lunes a viernes de 8:00 a 17:00. Apoyo psicológico, asesoría legal y gestoría o trabajo social.
+- **Centro Violeta · Zihuakali, Casa de la Mujer Indígena** — Tel: 811 588 7429 · Dirección: Julián Villagrán 116, Col. Centro, Monterrey, N.L., C.P. 64000
+  Horario: lunes a viernes de 8:00 a 17:00. Apoyo psicológico, asesoría legal y gestoría o trabajo social.
+- **Centro Libre para las Mujeres Monterrey** — Tel: 811 599 2123 · Dirección: 5 de Mayo 525 Ote., Col. Centro, Monterrey, N.L., C.P. 64000, Edificio Elizondo Páez, piso 2
+  Horario: lunes a viernes de 8:00 a 17:00. Servicios gratuitos de asesoría legal, psicológica, orientación, gestión y acompañamiento en la interposición de denuncias y solicitudes de órdenes de protección. Atención integral de las violencias contra las mujeres.
 
 ### Parás (https://refleja.org/paras)
 
@@ -229,8 +318,18 @@ Sin institución municipal registrada aún. Usa las líneas estatales y nacional
 
 ### Pesquería (https://refleja.org/pesqueria)
 
-- **Instituto Municipal de la Mujer de Pesquería** — Tel: 825 688 0479 · 81 3079 8232 · WhatsApp: 8180984221 · Dirección: Calle Ayala S/N (entre Guerrero y Matamoros), Zona Centro, Pesquería, N.L., C.P. 66650
-  Apoyo psicológico y jurídico. Teléfono 24/7 disponible.
+- **Instituto de la Mujer de Pesquería, sede Centro** — Tel: 813 256 6745 · Email: institutodelamujer@pesqueria.gob.mx · Dirección: Ayala #36, Centro de Pesquería, N.L., C.P. 66650
+  Horario: lunes a viernes de 8:00 a 16:00; 24 horas para emergencias. Servicios jurídicos (juicio oral de alimentos, divorcio, órdenes de protección, convivencia de padres a hijos, denuncias), atención psicológica y trabajo social.
+- **Instituto de la Mujer de Pesquería, sede Colinas del Aeropuerto** — Tel: 813 256 6745 · Email: institutodelamujer@pesqueria.gob.mx · Dirección: Av. Central s/n, Colinas del Aeropuerto, Pesquería, N.L., C.P. 66650
+  Horario: lunes a viernes de 8:00 a 16:00; 24 horas para emergencias. Servicios jurídicos (juicio oral de alimentos, divorcio, órdenes de protección, convivencia de padres a hijos, denuncias), atención psicológica y trabajo social.
+- **Centro Violeta Pesquería · Colinas del Aeropuerto** — Tel: 811 599 9157 · Dirección: Av. Central y Monterrey s/n, Colinas del Aeropuerto, Pesquería, N.L.
+  Horario: lunes a viernes de 8:00 a 16:00. Apoyo psicológico, asesoría legal y gestoría o trabajo social.
+- **Centro Violeta Pesquería · Instituto Municipal de la Mujer** — Tel: 811 599 9157 · Dirección: Calle Ayala #34, entre Guerrero y Matamoros, Zona Centro, Pesquería, N.L., C.P. 66650
+  Horario: lunes a viernes de 8:00 a 16:00. Apoyo psicológico, asesoría legal y gestoría o trabajo social.
+- **Centro Violeta Pesquería · Alcaldía Poniente** — Tel: 811 588 7959 · Dirección: Roma s/n, Col. Lomas de San Martín, Pesquería, N.L., C.P. 66673
+  Horario: lunes a viernes de 8:00 a 16:00. Apoyo psicológico, asesoría legal y gestoría o trabajo social.
+- **Centro Libre para las Mujeres Pesquería** — Tel: 811 599 0028 · Dirección: Calle San Fernando #717, Col. Valle de Santa María, Pesquería, N.L., C.P. 66670
+  Horario: lunes a viernes de 8:00 a 16:00. Servicios gratuitos de asesoría legal, psicológica, orientación, gestión y acompañamiento en la interposición de denuncias y solicitudes de órdenes de protección. Atención integral de las violencias contra las mujeres.
 
 ### Los Ramones (https://refleja.org/los-ramones)
 
@@ -242,45 +341,66 @@ Sin institución municipal registrada aún. Usa las líneas estatales y nacional
 
 ### Sabinas Hidalgo (https://refleja.org/sabinas-hidalgo)
 
-- **Instituto Municipal de la Mujer** — Tel: 824 242 0836 · Atención 24/7: 824 242 7878 · Dirección: Calle Niños Héroes #600, Colonia Centro, Sabinas Hidalgo, N.L.
-  Atención, asesoría y canalización para mujeres en situación de violencia de género.
+- **DIF Municipal de Sabinas Hidalgo** — Tel: 824 242 5904 · 824 242 5905 · Dirección: Calle Niños Héroes #600, Col. Centro, Sabinas Hidalgo, N.L., C.P. 65200
+  Horario: lunes a viernes de 8:00 a 17:00. Servicios: atención médica, asesoría jurídica y tratamiento psicológico.
+- **Centro Libre para las Mujeres Sabinas Hidalgo** — Tel: 811 588 7607 · Dirección: Calle Guadalupe Victoria s/n, cruce con Primera Avenida, Col. María Luisa, Sabinas Hidalgo, N.L., C.P. 65220
+  Horario: lunes a viernes de 8:00 a 16:00. Servicios gratuitos de asesoría legal, psicológica, orientación, gestión y acompañamiento en la interposición de denuncias y solicitudes de órdenes de protección. Atención integral de las violencias contra las mujeres.
 
 ### Salinas Victoria (https://refleja.org/salinas-victoria)
 
-- **Instituto Municipal de la Mujer Salinas Victoria** — Tel: 81 2289 5529 · Dirección: Bosques de los Nogales, C.P. 65500, Salinas Victoria, N.L.
-  Atención municipal especializada y orientación jurídica o de contención.
+- **Instituto Municipal de la Mujer de Salinas Victoria** — Tel: 811 291 5661 · WhatsApp: 8122895529 · Dirección: Av. del Nogal s/n, Col. Bosques de los Nogales, Salinas Victoria, N.L.
+  Horario: lunes a viernes de 9:00 a 17:00. Servicios: acompañamiento y asesoría gratuita.
+- **Centro Libre para las Mujeres Salinas Victoria** — Tel: 811 600 1632 · Dirección: Avenida Los Nogales s/n, entre Naranjo y Limón, Col. Bosques de los Nogales, Salinas Victoria, N.L., C.P. 65515
+  Horario: lunes a viernes de 8:00 a 16:00. Servicios gratuitos de asesoría legal, psicológica, orientación, gestión y acompañamiento en la interposición de denuncias y solicitudes de órdenes de protección. Atención integral de las violencias contra las mujeres.
 
 ### San Nicolás de los Garza (https://refleja.org/san-nicolas-de-los-garza)
 
-- **Dirección de la Mujer de San Nicolás** — Tel: 81 8158 1391 · Ext. 3031 · WhatsApp: 8112289876 · Dirección: Jorge González Camarena #125, Fracc. Residencial Roble, San Nicolás de los Garza, N.L.
-  Asesoría integral, apoyo psicológico, canalización legal y orientación.
+- **Centro de Justicia para las Mujeres · Puerta Azul** — Tel: 811 103 0147 · WhatsApp: 8112289876 · Email: familiaybienestarsocial@sanicolas.gob.mx · Dirección: Juárez #100, Col. Antiguo Poblado Santo Domingo, San Nicolás de los Garza, N.L.
+  Horario: lunes a viernes de 8:00 a 17:00. Servicios: acompañamiento en procesos jurídicos, terapia psicológica, trabajo social y refugio para mujeres.
+- **Centro Integral de la Mujer · Policía Rosa** — Tel: 81 8158 1365 · Dirección: Av. Adolfo López Mateos km 2.5, Col. La Grange, San Nicolás de los Garza, N.L.
+  Atención las 24 horas. Servicios: asesoría y asistencia jurídica y atención psicológica de primer contacto.
+- **Centro Violeta · Centro de Justicia para las Mujeres** — Tel: 811 588 7929 · Dirección: Juárez 100, Santo Domingo, San Nicolás de los Garza, N.L., C.P. 66437
+  Horario: lunes a viernes de 8:00 a 17:00. Apoyo psicológico, asesoría legal y gestoría o trabajo social.
+- **Centro Violeta · Hospital Metropolitano** — Tel: 811 588 7922 · 81 2002 8284 · Dirección: Adolfo López Mateos #4600, San Nicolás de los Garza, N.L., C.P. 66480
+  Atención las 24 horas. Apoyo psicológico, asesoría legal y gestoría o trabajo social.
 
 ### Hidalgo (https://refleja.org/hidalgo)
 
-Sin institución municipal registrada aún. Usa las líneas estatales y nacionales de apoyo listadas arriba.
+- **Instituto Municipal de las Mujeres de Hidalgo** — Tel: 829 286 0702 · 813 240 0915 · Dirección: Benito Juárez s/n, entre Eusebio de la Cueva y Aquiles Serdán, Col. Revolución, Hidalgo, N.L.
+  Horario: lunes a viernes de 9:00 a 17:00. Servicios: asesoría y asistencia jurídica, tratamiento psicológico especializado y gratuito.
+- **Defensoría DIF Municipal Hidalgo** — Tel: 829 286 0826 · Email: difhgo27@outlook.com · Dirección: Calle Eusebio de la Cueva s/n, Col. Revolución, Hidalgo, N.L., C.P. 65600
+  Servicios: asesoría legal a padres separados, atención a reportes de vulneración de derechos de menores, terapia psicológica a personas que reciben violencia y refugios para víctimas de violencia.
+- **Centro Libre para las Mujeres Hidalgo** — Dirección: Calle Eusebio de la Cueva esquina con Reforma s/n, Col. Revolución, Hidalgo, N.L., C.P. 65600
+  Horario: lunes a viernes de 8:00 a 17:00. Servicios gratuitos de asesoría legal, psicológica, orientación, gestión y acompañamiento en la interposición de denuncias y solicitudes de órdenes de protección. Atención integral de las violencias contra las mujeres.
 
 ### Santa Catarina (https://refleja.org/santa-catarina)
 
-- **Atención a la Mujer de Santa Catarina** — Tel: 81 8676 1700 · Ext. 2514 · Dirección: Manuel Ordóñez 319, Col. Centro, Santa Catarina, N.L.
-  Servicio de orientación y atención psicológica en el DIF municipal.
+- **Centro Libre para las Mujeres Santa Catarina** — Tel: 811 590 2890 · Dirección: Av. Sierra Verde s/n, entre Sierra Picachos y Sierra Madre, Col. Robles de Santa Catarina, Santa Catarina, N.L., C.P. 66359
+  Horario: lunes a viernes de 8:00 a 17:00. Servicios gratuitos de asesoría legal, psicológica, orientación, gestión y acompañamiento en la interposición de denuncias y solicitudes de órdenes de protección. Atención integral de las violencias contra las mujeres.
 
 ### Santiago (https://refleja.org/santiago)
 
-- **Dirección de Atención a la Mujer de Santiago** — Tel: 828 284 2110 · 24/7: 828 269 1900 / 828 284 2111 · Dirección: Calle Escobedo #113, Col. San Javier (Villa de Santiago), Santiago, N.L., C.P. 67322
-  Atención y acompañamiento en casos de violencia familiar y de género.
+- **Casa Rosa Santiago** — Tel: 811 454 5665 · Dirección: Jardines de la Boca #100, Col. Jardines de la Boca, Santiago, N.L.
+  Horario: lunes a viernes de 8:00 a 16:00. Servicios: atención psicológica, asesoría jurídica, trámites legales y refugio temporal.
+- **Dirección General de Atención a la Mujer** — Tel: 812 451 4918 · Dirección: Escobedo #113, Col. Centro, Santiago, N.L.
+  Horario: lunes a viernes de 8:00 a 16:00. Servicios: atención psicológica, asesoría y orientación jurídica, canalización y acompañamiento institucional.
+- **Centro Violeta Santiago · Hospital** — Tel: 811 588 7500 · Dirección: Mariano Escobedo 113, Santiago, N.L., C.P. 67322
+  Horario: lunes a viernes de 8:00 a 17:00. Apoyo psicológico, asesoría legal y gestoría o trabajo social.
 
 ### Vallecillo (https://refleja.org/vallecillo)
 
-Sin institución municipal registrada aún. Usa las líneas estatales y nacionales de apoyo listadas arriba.
+- **DIF Municipal de Vallecillo** — Tel: 824 245 6003 · Dirección: Carretera Nacional #210, Zona Centro, Vallecillo, N.L.
+  Horario: lunes a viernes de 8:00 a 16:00. Servicios: acompañamiento institucional a víctimas y personas de atención prioritaria, sin requisitos previos.
 
 ### Villaldama (https://refleja.org/villaldama)
 
-Sin institución municipal registrada aún. Usa las líneas estatales y nacionales de apoyo listadas arriba.
+- **DIF Municipal de Villaldama** — Tel: 829 245 0450 · 829 101 4499 · Dirección: Calle Vicente Guerrero s/n, Zona Centro, Villaldama, N.L.
+  Horario: lunes a viernes de 8:00 a 16:00; atención de emergencias las 24 horas. Servicios: orientación y promoción de servicios legales, servicios psicológicos, seguimiento de casos y acompañamiento legal y psicológico.
 
-### Otro Municipio (Fuera de Nuevo León) (https://refleja.org/otro)
+### No vivo en Nuevo León (https://refleja.org/otro)
 
-- **Apoyo en otros estados**
-  Si vives fuera de Nuevo León, te sugerimos utilizar las líneas nacionales de apoyo detalladas abajo, las cuales tienen cobertura en todo el territorio mexicano.
+- **Atención en todo México**
+  Estas líneas nacionales atienden desde cualquier estado del país, son gratuitas y confidenciales. Consulta los números de emergencia y apoyo que aparecen abajo.
 
 ## Fuente y uso
 

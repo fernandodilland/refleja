@@ -878,10 +878,22 @@ function renderResources() {
             linksContainer.appendChild(telLink);
         }
         if (res.altContact) {
-            const altSpan = document.createElement("span");
-            altSpan.className = "resource-btn resource-btn--disabled";
-            altSpan.textContent = `Alt: ${res.altContact}`;
-            linksContainer.appendChild(altSpan);
+            // Igual que altParts() de generate.js: cada teléfono de 10 dígitos es un
+            // enlace; lo demás («Ext. 53621 y 53648») queda como texto.
+            res.altContact.split("·").forEach(parte => {
+                const text = parte.trim();
+                const tel = text.match(/[\d ]*$/)[0].replace(/\D/g, "");
+                const altEl = document.createElement(tel.length === 10 ? "a" : "span");
+                if (tel.length === 10) {
+                    altEl.className = "resource-btn resource-btn--phone";
+                    altEl.href = `tel:${tel}`;
+                    altEl.textContent = `📞 ${text}`;
+                } else {
+                    altEl.className = "resource-btn resource-btn--disabled";
+                    altEl.textContent = `Alt: ${text}`;
+                }
+                linksContainer.appendChild(altEl);
+            });
         }
         if (res.whatsapp) {
             const waLink = document.createElement("a");

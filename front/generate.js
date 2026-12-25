@@ -5,6 +5,7 @@
  *   - src/<slug>/index.html   (una página por municipio, SEO optimizado)
  *   - src/municipios/index.html (índice buscable de los 51 municipios)
  *   - src/sitemap.xml         (con todas las URLs)
+ *   - src/llms-full.txt       (solo las líneas de apoyo y el directorio)
  *
  * Uso: node generate.js
  */
@@ -57,6 +58,15 @@ function attr(s) {
 function digits(s) {
   return String(s || "").replace(/\D/g, "");
 }
+// Separa altContact («Atención 24/7: 828 269 1900», «Jurídica: … · Psicológica: …»).
+// tel queda vacío si la parte no termina en un teléfono de 10 dígitos («Ext. 53621 y 53648»).
+function altParts(s) {
+  return s.split("·").map((p) => {
+    const text = p.trim();
+    const tel = digits(text.match(/[\d ]*$/)[0]);
+    return { text, tel: tel.length === 10 ? tel : "" };
+  });
+}
 
 // --- Render de una tarjeta de recurso (estático, espejo de populateResourceCard) ---
 function resourceCard(res) {
@@ -76,7 +86,11 @@ function resourceCard(res) {
     links += `<a class="resource-btn resource-btn--phone" href="tel:${attr(digits(res.contact))}">📞 Llamar: ${esc(res.contact)}</a>`;
   }
   if (res.altContact) {
-    links += `<span class="resource-btn resource-btn--disabled">Alt: ${esc(res.altContact)}</span>`;
+    altParts(res.altContact).forEach(({ text, tel }) => {
+      links += tel
+        ? `<a class="resource-btn resource-btn--phone" href="tel:${attr(tel)}">📞 ${esc(text)}</a>`
+        : `<span class="resource-btn resource-btn--disabled">Alt: ${esc(text)}</span>`;
+    });
   }
   if (res.whatsapp) {
     links += `<a class="resource-btn resource-btn--whatsapp" href="https://wa.me/${attr(digits(res.whatsapp))}" target="_blank" rel="noopener noreferrer">💬 WhatsApp: ${esc(res.whatsapp)}</a>`;
@@ -430,6 +444,49 @@ function sitemap() {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
 }
 
+// --- Guía para IA (llms-full.txt) ---
+// La introducción y el cierre se escriben a mano en el propio archivo; aquí se rehace
+// lo que va de «Líneas de emergencia» a «Fuente y uso» con los datos de municipios.json.
+function llmsResource(res) {
+  const datos = [
+    res.contact && `Tel: ${res.contact}`,
+    res.altContact,
+    res.whatsapp && `WhatsApp: ${res.whatsapp}`,
+    res.email && `Email: ${res.email}`,
+    res.address && `Dirección: ${res.address}`,
+  ].filter(Boolean);
+  let out = `- **${res.name}**${datos.length ? ` — ${datos.join(" · ")}` : ""}`;
+  if (res.desc) out += `\n  ${res.desc}`;
+  if (res.link) out += `\n  Enlace: ${res.link}`;
+  return out;
+}
+
+function llmsFull(actual) {
+  const ini = actual.indexOf("## Líneas de emergencia");
+  const fin = actual.indexOf("## Fuente y uso");
+  if (ini < 0 || fin < ini) {
+    throw new Error("llms-full.txt: faltan los títulos «Líneas de emergencia» o «Fuente y uso»");
+  }
+  const municipios = Object.keys(municipioResources).map((slug) => {
+    const m = municipioResources[slug];
+    const cuerpo =
+      m.resources && m.resources.length > 0
+        ? m.resources.map(llmsResource).join("\n")
+        : "Sin institución municipal registrada aún. Usa las líneas estatales y nacionales de apoyo listadas arriba.";
+    return `### ${m.name} (${SITE}/${slug})\n\n${cuerpo}`;
+  });
+  const bloques = [
+    "## Líneas de emergencia (todo México)",
+    nationalResources.map(llmsResource).join("\n"),
+    "## Líneas y recursos estatales (Nuevo León)",
+    estatalNLResources.map(llmsResource).join("\n"),
+    "## Directorio de apoyo por municipio",
+    `Cada municipio tiene su página en ${SITE}/<slug>`,
+    ...municipios,
+  ];
+  return actual.slice(0, ini) + bloques.join("\n\n") + "\n\n" + actual.slice(fin);
+}
+
 // --- Escritura ---
 let count = 0;
 Object.keys(municipioResources).forEach((slug) => {
@@ -444,6 +501,9 @@ fs.writeFileSync(path.join(SRC, "municipios", "index.html"), indexPage(), "utf8"
 
 fs.writeFileSync(path.join(SRC, "sitemap.xml"), sitemap(), "utf8");
 
-console.log(`✓ Generadas ${count} páginas de municipio + /municipios + sitemap.xml`);
+const LLMS_FULL = path.join(SRC, "llms-full.txt");
+fs.writeFileSync(LLMS_FULL, llmsFull(fs.readFileSync(LLMS_FULL, "utf8")), "utf8");
+
+console.log(`✓ Generadas ${count} páginas de municipio + /municipios + sitemap.xml + llms-full.txt`);
 console.log(`  Con instancia municipal: ${muniList.filter((m) => m.hasMunicipal).length}`);
 console.log(`  Solo estatal/nacional:   ${muniList.filter((m) => !m.hasMunicipal).length}`);

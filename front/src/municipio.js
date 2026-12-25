@@ -298,13 +298,16 @@
     var cards = Array.prototype.slice.call(grid.querySelectorAll(".muni-index-card"));
     var matchedCard = null;
 
+    // Primero el nombre exacto; si no hay, el parecido más largo. Así «San Pedro
+    // Garza García» no cae en «García» ni «Sabinas Hidalgo» en «Hidalgo».
+    var bestLen = 0;
     for (var i = 0; i < cards.length; i++) {
       var cardName = norm(cards[i].getAttribute("data-name") || "");
-      if (cardName === normMuni ||
-          (normMuni.indexOf(cardName) !== -1) ||
-          (cardName.indexOf(normMuni) !== -1)) {
+      if (cardName === normMuni) { matchedCard = cards[i]; break; }
+      if ((normMuni.indexOf(cardName) !== -1 || cardName.indexOf(normMuni) !== -1) &&
+          cardName.length > bestLen) {
         matchedCard = cards[i];
-        break;
+        bestLen = cardName.length;
       }
     }
 

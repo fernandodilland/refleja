@@ -569,6 +569,14 @@ def prod_scenario(c, ext):
     return c
 
 
+ARRANQUES = [
+    ("secretos por defecto", dict(ENV="production", JWT_SECRET="cambia-esto-en-produccion-jwt")),
+    ("JWT corto (31)", dict(ENV="Production", JWT_SECRET="j" * 31)),
+    ("PUBLIC corto", dict(ENV="prod", PUBLIC_TOKEN_SECRET="p" * 10)),
+    ("VID por defecto", dict(ENV="production", VID_HMAC_KEY="cambia-esto-en-produccion-hmac")),
+]
+
+
 def startup_fail(kind, extra, label):
     env = {**os.environ, **BASE_ENV, **extra}
     if kind == "py":
@@ -598,13 +606,7 @@ def phase2(ext, pwh):
     print(f"   {len(logs['py'])} peticiones comparadas")
 
     print("== Fase 2b: arranque fail-closed en producción")
-    cases = [
-        ("secretos por defecto", dict(ENV="production", JWT_SECRET="cambia-esto-en-produccion-jwt")),
-        ("JWT corto (31)", dict(ENV="Production", JWT_SECRET="j" * 31)),
-        ("PUBLIC corto", dict(ENV="prod", PUBLIC_TOKEN_SECRET="p" * 10)),
-        ("VID por defecto", dict(ENV="production", VID_HMAC_KEY="cambia-esto-en-produccion-hmac")),
-    ]
-    for label, env in cases:
+    for label, env in ARRANQUES:
         res = {k: startup_fail(k, env, label) for k in ("py", "rs")}
         name = [k for k in env if k.endswith(("SECRET", "KEY"))][0]
         ok = all(code != 0 and name in out for code, out in res.values())

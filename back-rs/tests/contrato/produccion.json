@@ -1,0 +1,620 @@
+{
+ "que_es": "Grabado del backend Python el 2026-12-25 (Python 3.13.5, FastAPI 0.115.6, Pydantic 2.10.4) con tests/contract/grabar.py. Datos inventados.",
+ "entorno": {
+  "ENV": "production",
+  "DEV_BYPASS_TURNSTILE": "true",
+  "TURNSTILE_SECRET_LOGIN": "sl",
+  "TURNSTILE_SECRET_INVISIBLE": "si",
+  "PUBLIC_MAX_EVENTS": "40",
+  "PUBLIC_MAX_RUNS": "3",
+  "PUBLIC_MAX_ACTIONS": "6",
+  "COLLECT_RATE_PER_MIN": "12",
+  "PING_RATE_PER_MIN": "5",
+  "SESSION_RATE_PER_MIN": "30",
+  "JWT_SECRET": "jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj",
+  "PUBLIC_TOKEN_SECRET": "pppppppppppppppppppppppppppppppppppppppppppppppp",
+  "VID_HMAC_KEY": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "APP_HOST": "127.0.0.1",
+  "ACCESS_TOKEN_TTL_MIN": "15",
+  "REFRESH_TOKEN_TTL_DAYS": "7",
+  "PUBLIC_TOKEN_TTL_DAYS": "30",
+  "CORS_ORIGINS": "https://refleja.org, https://www.refleja.org,,",
+  "COOKIE_DOMAIN": ".refleja.org",
+  "COOKIE_SECURE": "false",
+  "COOKIE_SAMESITE": "none",
+  "REFRESH_COOKIE_NAME": "refleja_rt",
+  "ORIGIN_SECRET": "origen-secreto-de-prueba",
+  "ORIGIN_SECRET_HEADER": "X-Origin-Secret",
+  "FORMULARIO_PATH": ""
+ },
+ "siembra": [
+  "INSERT INTO admin_user (username,password_hash,is_active) VALUES ('admin_test','$argon2id$v=19$m=65536,t=3,p=4$bSjCPLQHpfSA3ZTCLzacmA$ihZvRnD0BIKtE485Bg5YxUyGxE62qwIPNVHHrji8Uq4',1),('inactivo','$argon2id$v=19$m=65536,t=3,p=4$bSjCPLQHpfSA3ZTCLzacmA$ihZvRnD0BIKtE485Bg5YxUyGxE62qwIPNVHHrji8Uq4',0)"
+ ],
+ "fichas": {},
+ "pasos": [
+  {
+   "caso": "health no secret",
+   "pide": {
+    "metodo": "GET",
+    "ruta": "/api/health",
+    "cabeceras": {
+     "User-Agent": "contrato/1"
+    }
+   },
+   "contesta": {
+    "estado": 403,
+    "cabeceras": {
+     "content-type": [
+      "application/json"
+     ]
+    },
+    "json": {
+     "detail": "Origen no autorizado."
+    }
+   }
+  },
+  {
+   "caso": "health no secret + origin",
+   "pide": {
+    "metodo": "GET",
+    "ruta": "/api/health",
+    "cabeceras": {
+     "Origin": "https://refleja.org",
+     "User-Agent": "contrato/1"
+    }
+   },
+   "contesta": {
+    "estado": 403,
+    "cabeceras": {
+     "content-type": [
+      "application/json"
+     ],
+     "vary": [
+      "Origin"
+     ],
+     "access-control-allow-origin": [
+      "https://refleja.org"
+     ],
+     "access-control-allow-credentials": [
+      "true"
+     ]
+    },
+    "json": {
+     "detail": "Origen no autorizado."
+    }
+   }
+  },
+  {
+   "caso": "health bad secret",
+   "pide": {
+    "metodo": "GET",
+    "ruta": "/api/health",
+    "cabeceras": {
+     "X-Origin-Secret": "x",
+     "User-Agent": "contrato/1"
+    }
+   },
+   "contesta": {
+    "estado": 403,
+    "cabeceras": {
+     "content-type": [
+      "application/json"
+     ]
+    },
+    "json": {
+     "detail": "Origen no autorizado."
+    }
+   }
+  },
+  {
+   "caso": "health empty secret",
+   "pide": {
+    "metodo": "GET",
+    "ruta": "/api/health",
+    "cabeceras": {
+     "X-Origin-Secret": "",
+     "User-Agent": "contrato/1"
+    }
+   },
+   "contesta": {
+    "estado": 403,
+    "cabeceras": {
+     "content-type": [
+      "application/json"
+     ]
+    },
+    "json": {
+     "detail": "Origen no autorizado."
+    }
+   }
+  },
+  {
+   "caso": "health secret",
+   "pide": {
+    "metodo": "GET",
+    "ruta": "/api/health",
+    "cabeceras": {
+     "X-Origin-Secret": "origen-secreto-de-prueba",
+     "User-Agent": "contrato/1"
+    }
+   },
+   "contesta": {
+    "estado": 200,
+    "cabeceras": {
+     "content-type": [
+      "application/json"
+     ]
+    },
+    "json": {
+     "status": "ok",
+     "env": "production"
+    }
+   }
+  },
+  {
+   "caso": "health secret lower hdr",
+   "pide": {
+    "metodo": "GET",
+    "ruta": "/api/health",
+    "cabeceras": {
+     "x-origin-secret": "origen-secreto-de-prueba",
+     "User-Agent": "contrato/1"
+    }
+   },
+   "contesta": {
+    "estado": 200,
+    "cabeceras": {
+     "content-type": [
+      "application/json"
+     ]
+    },
+    "json": {
+     "status": "ok",
+     "env": "production"
+    }
+   }
+  },
+  {
+   "caso": "preflight no secret",
+   "pide": {
+    "metodo": "OPTIONS",
+    "ruta": "/api/auth/login",
+    "cabeceras": {
+     "Origin": "https://refleja.org",
+     "Access-Control-Request-Method": "POST",
+     "User-Agent": "contrato/1"
+    }
+   },
+   "contesta": {
+    "estado": 200,
+    "cabeceras": {
+     "content-type": [
+      "text/plain; charset=utf-8"
+     ],
+     "vary": [
+      "Origin"
+     ],
+     "access-control-allow-origin": [
+      "https://refleja.org"
+     ],
+     "access-control-allow-methods": [
+      "GET, POST, OPTIONS"
+     ],
+     "access-control-allow-headers": [
+      "Accept, Accept-Language, Authorization, Content-Language, Content-Type, X-Refleja-Token"
+     ],
+     "access-control-allow-credentials": [
+      "true"
+     ],
+     "access-control-max-age": [
+      "600"
+     ]
+    },
+    "texto": "OK"
+   }
+  },
+  {
+   "caso": "bare OPTIONS no secret",
+   "pide": {
+    "metodo": "OPTIONS",
+    "ruta": "/api/auth/login",
+    "cabeceras": {
+     "User-Agent": "contrato/1"
+    }
+   },
+   "contesta": {
+    "estado": 405,
+    "cabeceras": {
+     "content-type": [
+      "application/json"
+     ],
+     "allow": [
+      "POST"
+     ]
+    },
+    "json": {
+     "detail": "Method Not Allowed"
+    }
+   }
+  },
+  {
+   "caso": "docs",
+   "pide": {
+    "metodo": "GET",
+    "ruta": "/api/docs",
+    "cabeceras": {
+     "X-Origin-Secret": "origen-secreto-de-prueba",
+     "User-Agent": "contrato/1"
+    }
+   },
+   "contesta": {
+    "estado": 404,
+    "cabeceras": {
+     "content-type": [
+      "application/json"
+     ]
+    },
+    "json": {
+     "detail": "Not Found"
+    }
+   }
+  },
+  {
+   "caso": "openapi",
+   "pide": {
+    "metodo": "GET",
+    "ruta": "/api/openapi.json",
+    "cabeceras": {
+     "X-Origin-Secret": "origen-secreto-de-prueba",
+     "User-Agent": "contrato/1"
+    }
+   },
+   "contesta": {
+    "estado": 404,
+    "cabeceras": {
+     "content-type": [
+      "application/json"
+     ]
+    },
+    "texto": "{\"detail\":\"Not Found\"}"
+   }
+  },
+  {
+   "caso": "nope no secret",
+   "pide": {
+    "metodo": "GET",
+    "ruta": "/api/nope",
+    "cabeceras": {
+     "User-Agent": "contrato/1"
+    }
+   },
+   "contesta": {
+    "estado": 403,
+    "cabeceras": {
+     "content-type": [
+      "application/json"
+     ]
+    },
+    "json": {
+     "detail": "Origen no autorizado."
+    }
+   }
+  },
+  {
+   "caso": "root no secret",
+   "pide": {
+    "metodo": "GET",
+    "ruta": "/",
+    "cabeceras": {
+     "User-Agent": "contrato/1"
+    }
+   },
+   "contesta": {
+    "estado": 404,
+    "cabeceras": {
+     "content-type": [
+      "application/json"
+     ]
+    },
+    "json": {
+     "detail": "Not Found"
+    }
+   }
+  },
+  {
+   "caso": "outside api",
+   "pide": {
+    "metodo": "GET",
+    "ruta": "/health",
+    "cabeceras": {
+     "User-Agent": "contrato/1"
+    }
+   },
+   "contesta": {
+    "estado": 404,
+    "cabeceras": {
+     "content-type": [
+      "application/json"
+     ]
+    },
+    "json": {
+     "detail": "Not Found"
+    }
+   }
+  },
+  {
+   "caso": "login bypass ignored",
+   "pide": {
+    "metodo": "POST",
+    "ruta": "/api/auth/login",
+    "cabeceras": {
+     "X-Origin-Secret": "origen-secreto-de-prueba",
+     "content-type": "application/json",
+     "User-Agent": "contrato/1"
+    },
+    "cuerpo": "{\"username\": \"admin_test\", \"password\": \"TestAdmin#2026-ok\", \"turnstile_token\": \"dev-bypass\"}"
+   },
+   "contesta": {
+    "estado": 403,
+    "cabeceras": {
+     "content-type": [
+      "application/json"
+     ]
+    },
+    "json": {
+     "detail": "Verificación anti-bot fallida."
+    }
+   }
+  },
+  {
+   "caso": "session bypass ignored",
+   "pide": {
+    "metodo": "POST",
+    "ruta": "/api/public/session",
+    "cabeceras": {
+     "X-Origin-Secret": "origen-secreto-de-prueba",
+     "content-type": "application/json",
+     "User-Agent": "contrato/1"
+    },
+    "cuerpo": "{\"turnstile_token\": \"dev-bypass\"}"
+   },
+   "contesta": {
+    "estado": 403,
+    "cabeceras": {
+     "content-type": [
+      "application/json"
+     ]
+    },
+    "json": {
+     "detail": "Verificación anti-bot fallida."
+    }
+   }
+  },
+  {
+   "caso": "login ok prod cookie",
+   "pide": {
+    "metodo": "POST",
+    "ruta": "/api/auth/login",
+    "cabeceras": {
+     "X-Origin-Secret": "origen-secreto-de-prueba",
+     "content-type": "application/json",
+     "User-Agent": "contrato/1"
+    },
+    "cuerpo": "{\"username\": \"admin_test\", \"password\": \"TestAdmin#2026-ok\", \"turnstile_token\": \"good-token\"}"
+   },
+   "contesta": {
+    "estado": 200,
+    "cabeceras": {
+     "content-type": [
+      "application/json"
+     ],
+     "set-cookie": [
+      "refleja_rt=<jwt>; Domain=.refleja.org; HttpOnly; Max-Age=604800; Path=/api/auth; SameSite=none; Secure"
+     ]
+    },
+    "json": {
+     "access_token": "<jwt>",
+     "token_type": "bearer",
+     "expires_in": 900
+    }
+   },
+   "guarda": [
+    {
+     "nombre": "refresh1",
+     "de": "set-cookie",
+     "trae": {
+      "typ": "refresh",
+      "sub": "1",
+      "jti": "<uuid>"
+     },
+     "dura": 604800
+    },
+    {
+     "nombre": "access1",
+     "de": "access_token",
+     "trae": {
+      "typ": "access",
+      "sub": "1",
+      "username": "admin_test"
+     },
+     "dura": 900
+    }
+   ]
+  },
+  {
+   "caso": "refresh prod",
+   "pide": {
+    "metodo": "POST",
+    "ruta": "/api/auth/refresh",
+    "cabeceras": {
+     "X-Origin-Secret": "origen-secreto-de-prueba",
+     "Cookie": "refleja_rt={{refresh1}}",
+     "User-Agent": "contrato/1"
+    }
+   },
+   "contesta": {
+    "estado": 200,
+    "cabeceras": {
+     "content-type": [
+      "application/json"
+     ],
+     "set-cookie": [
+      "refleja_rt=<jwt>; Domain=.refleja.org; HttpOnly; Max-Age=604800; Path=/api/auth; SameSite=none; Secure"
+     ]
+    },
+    "json": {
+     "access_token": "<jwt>",
+     "token_type": "bearer",
+     "expires_in": 900
+    }
+   },
+   "guarda": [
+    {
+     "nombre": "refresh2",
+     "de": "set-cookie",
+     "trae": {
+      "typ": "refresh",
+      "sub": "1",
+      "jti": "<uuid>"
+     },
+     "dura": 604800
+    },
+    {
+     "nombre": "access2",
+     "de": "access_token",
+     "trae": {
+      "typ": "access",
+      "sub": "1",
+      "username": "admin_test"
+     },
+     "dura": 900
+    }
+   ]
+  },
+  {
+   "caso": "logout prod",
+   "pide": {
+    "metodo": "POST",
+    "ruta": "/api/auth/logout",
+    "cabeceras": {
+     "X-Origin-Secret": "origen-secreto-de-prueba",
+     "Cookie": "refleja_rt={{refresh2}}",
+     "User-Agent": "contrato/1"
+    }
+   },
+   "contesta": {
+    "estado": 200,
+    "cabeceras": {
+     "content-type": [
+      "application/json"
+     ],
+     "set-cookie": [
+      "refleja_rt=\"\"; Domain=.refleja.org; expires=<date>; Max-Age=0; Path=/api/auth; SameSite=lax"
+     ]
+    },
+    "json": {
+     "ok": true
+    }
+   }
+  },
+  {
+   "caso": "session good",
+   "pide": {
+    "metodo": "POST",
+    "ruta": "/api/public/session",
+    "cabeceras": {
+     "X-Origin-Secret": "origen-secreto-de-prueba",
+     "content-type": "application/json",
+     "Cookie": "refleja_rt={{refresh2}}",
+     "User-Agent": "contrato/1"
+    },
+    "cuerpo": "{\"turnstile_token\": \"good-token\"}"
+   },
+   "contesta": {
+    "estado": 200,
+    "cabeceras": {
+     "content-type": [
+      "application/json"
+     ]
+    },
+    "json": {
+     "token": "<jwt>",
+     "expires_in_days": 30
+    }
+   },
+   "guarda": [
+    {
+     "nombre": "public1",
+     "de": "token",
+     "trae": {
+      "typ": "public",
+      "vid": "<32 hex>"
+     },
+     "dura": 2592000
+    }
+   ]
+  }
+ ],
+ "tablas": {
+  "visitor": [
+   [
+    "NULL",
+    "desktop",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ]
+  ],
+  "form_run": [],
+  "question_stat": [],
+  "event_counter": [],
+  "daily_metric": [
+   [
+    "<hoy>",
+    "0",
+    "0",
+    "0",
+    "0",
+    "1"
+   ]
+  ],
+  "admin_login": [
+   [
+    "admin_test",
+    "Otro",
+    "Otro",
+    "desktop",
+    "NULL",
+    "contrato/1"
+   ]
+  ],
+  "admin_session": [
+   [
+    "1",
+    "64",
+    "64"
+   ],
+   [
+    "1",
+    "64",
+    "64"
+   ]
+  ],
+  "admin_user": [
+   [
+    "admin_test",
+    "1",
+    "1",
+    "$argon2id$v=19$m=65536,t=3,p=4"
+   ],
+   [
+    "inactivo",
+    "0",
+    "0",
+    "$argon2id$v=19$m=65536,t=3,p=4"
+   ]
+  ]
+ }
+}

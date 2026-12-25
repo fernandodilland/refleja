@@ -1,0 +1,254 @@
+{
+ "que_es": "Grabado del backend Python el 2026-12-25 (Python 3.13.5, FastAPI 0.115.6, Pydantic 2.10.4) con tests/contract/grabar.py. Datos inventados.",
+ "entorno": {
+  "ENV": "development",
+  "DEV_BYPASS_TURNSTILE": "true",
+  "TURNSTILE_SECRET_LOGIN": "sl",
+  "TURNSTILE_SECRET_INVISIBLE": "si",
+  "PUBLIC_MAX_EVENTS": "40",
+  "PUBLIC_MAX_RUNS": "3",
+  "PUBLIC_MAX_ACTIONS": "6",
+  "COLLECT_RATE_PER_MIN": "12",
+  "PING_RATE_PER_MIN": "5",
+  "SESSION_RATE_PER_MIN": "30",
+  "JWT_SECRET": "jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj",
+  "PUBLIC_TOKEN_SECRET": "pppppppppppppppppppppppppppppppppppppppppppppppp",
+  "VID_HMAC_KEY": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "APP_HOST": "127.0.0.1",
+  "ACCESS_TOKEN_TTL_MIN": "15",
+  "REFRESH_TOKEN_TTL_DAYS": "7",
+  "PUBLIC_TOKEN_TTL_DAYS": "30",
+  "CORS_ORIGINS": "https://refleja.org,https://www.refleja.org,http://localhost:8788,http://127.0.0.1:8788,http://localhost:8080,http://127.0.0.1:8080",
+  "COOKIE_DOMAIN": "",
+  "COOKIE_SECURE": "false",
+  "COOKIE_SAMESITE": "lax",
+  "REFRESH_COOKIE_NAME": "refleja_rt",
+  "ORIGIN_SECRET": "",
+  "ORIGIN_SECRET_HEADER": "X-Origin-Secret",
+  "FORMULARIO_PATH": ""
+ },
+ "siembra": [
+  "INSERT INTO admin_user (username,password_hash,is_active) VALUES ('admin_test','$argon2id$v=19$m=65536,t=3,p=4$bSjCPLQHpfSA3ZTCLzacmA$ihZvRnD0BIKtE485Bg5YxUyGxE62qwIPNVHHrji8Uq4',1),('inactivo','$argon2id$v=19$m=65536,t=3,p=4$bSjCPLQHpfSA3ZTCLzacmA$ihZvRnD0BIKtE485Bg5YxUyGxE62qwIPNVHHrji8Uq4',0)",
+  "INSERT INTO admin_session (admin_user_id,refresh_jti,token_hash,expires_at) VALUES (1,'11111111-2222-4333-8444-555555555555','f19f21243ccc98d91aba54b043f321edee97c8c656270e05442a33d6d38b96a9','2099-12-31 00:00:00')"
+ ],
+ "fichas": {
+  "acceso_pyjwt": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0eXAiOiJhY2Nlc3MiLCJzdWIiOiIxIiwidXNlcm5hbWUiOiJhZG1pbl90ZXN0IiwiaWF0IjoxNzkwMDAwMDAwLCJleHAiOjQxMDI0NDQ4MDB9.wtAkPAiqT0xSAxeLMrtYsjCtq9MOYXxGtgGA7xusSjo",
+  "refresh_pyjwt": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0eXAiOiJyZWZyZXNoIiwic3ViIjoiMSIsImp0aSI6IjExMTExMTExLTIyMjItNDMzMy04NDQ0LTU1NTU1NTU1NTU1NSIsImlhdCI6MTc5MDAwMDAwMCwiZXhwIjo0MTAyNDQ0ODAwfQ.DT0VBxR4dbbnd9Qh9_vDAV9FOEYqK1si5sRRBRJXCKw",
+  "publica_pyjwt": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0eXAiOiJwdWJsaWMiLCJ2aWQiOiIwMTIzNDU2Nzg5YWJjZGVmMDEyMzQ1Njc4OWFiY2RlZiIsImlhdCI6MTc5MDAwMDAwMCwiZXhwIjo0MTAyNDQ0ODAwfQ.Ih4lJ3bZzX3I-g4mRjhnR7tdSKGajGgnfudywpsNPIU"
+ },
+ "pasos": [
+  {
+   "caso": "me con acceso de PyJWT",
+   "pide": {
+    "metodo": "GET",
+    "ruta": "/api/auth/me",
+    "cabeceras": {
+     "Authorization": "Bearer {{acceso_pyjwt}}",
+     "User-Agent": "contrato/1"
+    }
+   },
+   "contesta": {
+    "estado": 200,
+    "cabeceras": {
+     "content-type": [
+      "application/json"
+     ]
+    },
+    "json": {
+     "id": 1,
+     "username": "admin_test",
+     "last_login_at": null
+    }
+   }
+  },
+  {
+   "caso": "collect con ficha pública de PyJWT",
+   "pide": {
+    "metodo": "POST",
+    "ruta": "/api/public/collect",
+    "cabeceras": {
+     "X-Refleja-Token": "{{publica_pyjwt}}",
+     "content-type": "application/json",
+     "User-Agent": "contrato/1"
+    },
+    "cuerpo": "{\"events\": [{\"type\": \"restart\"}]}"
+   },
+   "contesta": {
+    "estado": 200,
+    "cabeceras": {
+     "content-type": [
+      "application/json"
+     ]
+    },
+    "json": {
+     "ok": true,
+     "accepted": 1
+    }
+   }
+  },
+  {
+   "caso": "ping con ficha pública de PyJWT",
+   "pide": {
+    "metodo": "POST",
+    "ruta": "/api/public/ping",
+    "cabeceras": {
+     "X-Refleja-Token": "{{publica_pyjwt}}",
+     "User-Agent": "contrato/1"
+    }
+   },
+   "contesta": {
+    "estado": 200,
+    "cabeceras": {
+     "content-type": [
+      "application/json"
+     ]
+    },
+    "json": {
+     "ok": true
+    }
+   }
+  },
+  {
+   "caso": "refresh rota la sesión de Python",
+   "pide": {
+    "metodo": "POST",
+    "ruta": "/api/auth/refresh",
+    "cabeceras": {
+     "Cookie": "refleja_rt={{refresh_pyjwt}}",
+     "User-Agent": "contrato/1"
+    }
+   },
+   "contesta": {
+    "estado": 200,
+    "cabeceras": {
+     "content-type": [
+      "application/json"
+     ],
+     "set-cookie": [
+      "refleja_rt=<jwt>; HttpOnly; Max-Age=604800; Path=/api/auth; SameSite=lax"
+     ]
+    },
+    "json": {
+     "access_token": "<jwt>",
+     "token_type": "bearer",
+     "expires_in": 900
+    }
+   },
+   "guarda": [
+    {
+     "nombre": "refresh1",
+     "de": "set-cookie",
+     "trae": {
+      "typ": "refresh",
+      "sub": "1",
+      "jti": "<uuid>"
+     },
+     "dura": 604800
+    },
+    {
+     "nombre": "access1",
+     "de": "access_token",
+     "trae": {
+      "typ": "access",
+      "sub": "1",
+      "username": "admin_test"
+     },
+     "dura": 900
+    }
+   ]
+  },
+  {
+   "caso": "reuso de la cookie de Python",
+   "pide": {
+    "metodo": "POST",
+    "ruta": "/api/auth/refresh",
+    "cabeceras": {
+     "Cookie": "refleja_rt={{refresh_pyjwt}}",
+     "User-Agent": "contrato/1"
+    }
+   },
+   "contesta": {
+    "estado": 401,
+    "cabeceras": {
+     "content-type": [
+      "application/json"
+     ]
+    },
+    "json": {
+     "detail": "Sesión revocada por seguridad."
+    }
+   }
+  },
+  {
+   "caso": "la sesión nueva cae con el reuso",
+   "pide": {
+    "metodo": "POST",
+    "ruta": "/api/auth/refresh",
+    "cabeceras": {
+     "Cookie": "refleja_rt={{refresh1}}",
+     "User-Agent": "contrato/1"
+    }
+   },
+   "contesta": {
+    "estado": 401,
+    "cabeceras": {
+     "content-type": [
+      "application/json"
+     ]
+    },
+    "json": {
+     "detail": "Sesión revocada por seguridad."
+    }
+   }
+  }
+ ],
+ "tablas": {
+  "visitor": [
+   [
+    "NULL",
+    "desktop",
+    "0",
+    "1",
+    "0",
+    "0",
+    "1"
+   ]
+  ],
+  "form_run": [],
+  "question_stat": [],
+  "event_counter": [
+   [
+    "restart",
+    "1"
+   ]
+  ],
+  "daily_metric": [],
+  "admin_login": [],
+  "admin_session": [
+   [
+    "1",
+    "64",
+    "NULL"
+   ],
+   [
+    "1",
+    "64",
+    "64"
+   ]
+  ],
+  "admin_user": [
+   [
+    "admin_test",
+    "1",
+    "0",
+    "$argon2id$v=19$m=65536,t=3,p=4"
+   ],
+   [
+    "inactivo",
+    "0",
+    "0",
+    "$argon2id$v=19$m=65536,t=3,p=4"
+   ]
+  ]
+ }
+}

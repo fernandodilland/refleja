@@ -50,6 +50,9 @@ if [[ "${1:-}" != "--rapido" ]]; then
   cargo build --release --locked >&2
   RS_BIN="${CARGO_TARGET_DIR}/release/refleja-api" python3 tests/contract/diff.py >&2 \
     || { err "la paridad con el backend Python falló"; exit 1; }
+  log "Contrato: las respuestas guardadas en tests/contrato contra el binario (MariaDB local)"
+  cargo test --release --locked --test contrato -- --include-ignored --test-threads=1 >&2 \
+    || { err "la API ya no contesta lo mismo que el contrato guardado"; exit 1; }
 fi
 
 log "Compilando para ${TARGET}"

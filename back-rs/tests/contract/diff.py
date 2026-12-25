@@ -25,6 +25,12 @@ BASE_ENV = dict(
     TURNSTILE_VERIFY_URL=f"http://127.0.0.1:{PORT_MOCK}/siteverify",
     PUBLIC_MAX_EVENTS="40", PUBLIC_MAX_RUNS="3", PUBLIC_MAX_ACTIONS="6",
     COLLECT_RATE_PER_MIN="12", PING_RATE_PER_MIN="5", SESSION_RATE_PER_MIN="30", **SECRETS,
+    # Los valores por defecto del código, a la vista: el Rust corre en back-rs/ y, sin esto, tomaría los del .env local.
+    APP_HOST="127.0.0.1", ACCESS_TOKEN_TTL_MIN="15", REFRESH_TOKEN_TTL_DAYS="7", PUBLIC_TOKEN_TTL_DAYS="30",
+    CORS_ORIGINS="https://refleja.org,https://www.refleja.org,http://localhost:8788,http://127.0.0.1:8788,"
+                 "http://localhost:8080,http://127.0.0.1:8080",
+    COOKIE_DOMAIN="", COOKIE_SECURE="false", COOKIE_SAMESITE="lax", REFRESH_COOKIE_NAME="refleja_rt",
+    ORIGIN_SECRET="", ORIGIN_SECRET_HEADER="X-Origin-Secret", FORMULARIO_PATH="",
 )
 
 
@@ -131,22 +137,49 @@ def norm_json(v, key=None):
             return "<jwt>"
         if TS.match(v):
             return "<ts>"
-    if isinstance(v, dict) and "recent_runs" in v:
-        # empates de updated_at sin orden definido (mismo SQL en ambos): se compara como conjunto,
-        # y si el LIMIT recorta, solo la cantidad.
-        rr = v["recent_runs"]
-        v = {**v, "recent_runs": sorted(json.dumps(norm_json(x), sort_keys=True) for x in rr) if len(rr) >= 7 else len(rr)}
     if key == "seconds_ago" and isinstance(v, int):
         return "<n>"  # depende del reloj de cada ejecución (Python y Rust corren uno tras otro)
     return v
 
 
+def empates(items, todos):
+    """/municipios ordena solo por cantidad y, entre iguales, MariaDB contesta un orden distinto en cada conexión: entre
+    iguales se ordena por nombre. Si el LIMIT corta a media fila de iguales (`todos`, la lista sin cortar del mismo
+    backend, trae más con esa cantidad que los que llegaron), cuál sale es azar: en su lugar van los candidatos, y que
+    sea uno de ellos se comprueba aquí. Sin empate, el nombre y el lugar se comparan tal cual."""
+    out, i = [], 0
+    while i < len(items):
+        n = items[i]["count"]
+        grupo = [x for x in items[i:] if x["count"] == n]
+        iguales = sorted(x["municipio"] for x in todos if x["count"] == n)
+        if items[i:i + len(grupo)] != grupo:
+            return items  # no viene de mayor a menor: que se vea como diferencia
+        if len(iguales) > len(grupo) and all(x["municipio"] in iguales for x in grupo):
+            out += [{"uno de": iguales, "count": n}] * len(grupo)
+        else:
+            out += sorted(grupo, key=lambda x: str(x["municipio"]))
+        i += len(grupo)
+    return out
+
+
 def norm_hdr(k, v, port):
     v = v.replace(f"127.0.0.1:{port}", "HOST")
+    if k == "allow":  # un conjunto: Starlette lo arma en un orden que cambia en cada arranque de Python
+        v = ", ".join(sorted(x.strip() for x in v.split(",")))
     if k == "set-cookie":
         v = JWT.sub("<jwt>", v)
         v = re.sub(r"expires=[^;]+", "expires=<date>", v)
     return v
+
+
+# Escriben una fila que luego se lista por fecha, y las fechas guardan segundos: cada una espera su propio segundo para
+# que el orden sea uno solo y se compare exacto.
+UN_SEGUNDO_CADA_UNA = {"collect full", "collect full again (idempotent)", "collect minor", "collect trab flow",
+                       "collect run quota (4th run)", "collect other visitor mutates run", "collect actions quota",
+                       "collect actions over", "collect rompe los empates", "collect events quota 0",
+                       "collect events quota 1", "collect events quota 2", "login bad turnstile mock ok", "login case-insens user", "login ok", "login 2", "login 3"}
+# «Activos en 5 s» se pide 6 s después de la última visita: antes dependía de lo rápido que fuera la máquina.
+ESPERA = {"platform realtime?window_seconds=5&limit=1": 6}
 
 
 class Client:
@@ -154,6 +187,9 @@ class Client:
         self.port, self.log, self.cookie, self.vars = port, [], None, {}
 
     def req(self, label, method, path, headers=None, body=None, raw=None, cookie=True, record=True):
+        if label in UN_SEGUNDO_CADA_UNA:
+            time.sleep(1.05 - time.time() % 1)
+        time.sleep(ESPERA.get(label, 0))
         h = dict(headers or {})
         data = None
         if body is not None:
@@ -181,8 +217,14 @@ class Client:
                 hdrs[k] = [norm_hdr(k, x, self.port) for x in vals]
         try:
             j = json.loads(txt)
-            bodyn = ("json", norm_json(j))
             self.last_json = j
+            if path.startswith("/api/platform/municipios") and code == 200:
+                filtro = re.sub(r"[?&]limit=\d+", "", path)
+                if filtro == path:
+                    self.vars["municipios " + path] = j
+                todos = self.vars["municipios " + filtro]
+                j = {k: empates(x, todos[k]) for k, x in j.items()}
+            bodyn = ("json", norm_json(j))
         except Exception:
             bodyn = ("text", txt)
             self.last_json = None
@@ -422,7 +464,12 @@ def scenario(c, ext):
     # tras el flujo completo: panel con datos finales
     c.req("login 3", "POST", "/api/auth/login", body=L(ADMIN_USER, ADMIN_PASS), record=False)
     A3 = {"Authorization": "Bearer " + c.last_json["access_token"]}
-    for q in ["overview", "funnel", "violence", "municipios", "timeseries", "realtime"]:
+    # Sin empates: monterrey 2 y linares 1, y en el directorio apodaca 2 y linares 1. Aquí quién va primero y a quién deja
+    # fuera el LIMIT se compara exacto.
+    c.req("collect rompe los empates", "POST", "/api/public/collect", **C(t_tab, body={"events": [
+        {"type": "municipio", "run_uid": "00000000-0000-4000-8000-0000000000bb", "municipio": "monterrey"},
+        {"type": "directory_municipio", "municipio": "apodaca"}, {"type": "directory_municipio", "municipio": "linares"}]}))
+    for q in ["overview", "funnel", "violence", "municipios", "municipios?limit=1", "timeseries", "realtime"]:
         c.req("final " + q, "GET", "/api/platform/" + q, A3)
     c.req("final logins", "GET", "/api/platform/logins?limit=3", A3)
     return c
@@ -442,13 +489,13 @@ def special_tokens(ids):
     H = {"alg": "HS256", "typ": "JWT"}
     return dict(
         expired_public=forge(SECRETS["PUBLIC_TOKEN_SECRET"], H, {"typ": "public", "vid": "abc", "iat": now - 100, "exp": now - 10}),
-        wrong_typ=forge(SECRETS["PUBLIC_TOKEN_SECRET"], H, {"typ": "access", "vid": "abc", "iat": now, "exp": now + 100}),
-        alg_none=forge("", {"alg": "none", "typ": "JWT"}, {"typ": "public", "vid": "abc", "iat": now, "exp": now + 100}).rsplit(".", 1)[0] + ".",
-        no_vid=forge(SECRETS["PUBLIC_TOKEN_SECRET"], H, {"typ": "public", "iat": now, "exp": now + 100}),
+        wrong_typ=forge(SECRETS["PUBLIC_TOKEN_SECRET"], H, {"typ": "access", "vid": "abc", "iat": now, "exp": now + 3600}),
+        alg_none=forge("", {"alg": "none", "typ": "JWT"}, {"typ": "public", "vid": "abc", "iat": now, "exp": now + 3600}).rsplit(".", 1)[0] + ".",
+        no_vid=forge(SECRETS["PUBLIC_TOKEN_SECRET"], H, {"typ": "public", "iat": now, "exp": now + 3600}),
         expired_access=forge(SECRETS["JWT_SECRET"], H, {"typ": "access", "sub": "1", "username": "x", "iat": now - 100, "exp": now - 10}),
-        sub_int=forge(SECRETS["JWT_SECRET"], H, {"typ": "access", "sub": 1, "username": "x", "iat": now, "exp": now + 100}),
-        inactive_access=forge(SECRETS["JWT_SECRET"], H, {"typ": "access", "sub": str(ids["inactivo"]), "username": "x", "iat": now, "exp": now + 100}),
-        ghost_access=forge(SECRETS["JWT_SECRET"], H, {"typ": "access", "sub": "99999", "username": "x", "iat": now, "exp": now + 100}),
+        sub_int=forge(SECRETS["JWT_SECRET"], H, {"typ": "access", "sub": 1, "username": "x", "iat": now, "exp": now + 3600}),
+        inactive_access=forge(SECRETS["JWT_SECRET"], H, {"typ": "access", "sub": str(ids["inactivo"]), "username": "x", "iat": now, "exp": now + 3600}),
+        ghost_access=forge(SECRETS["JWT_SECRET"], H, {"typ": "access", "sub": "99999", "username": "x", "iat": now, "exp": now + 3600}),
     )
 
 
